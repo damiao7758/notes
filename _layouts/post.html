@@ -8,8 +8,6 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
       {% if page.tags.size > 0 %}
       <span class="dot">·</span>
-      <span class="readtime">{{ page.content | strip_html | size | divided_by: 400 | plus: 1 }} 分钟</span>
-      <span class="dot">·</span>
       <span class="tags">
         {% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}
       </span>
