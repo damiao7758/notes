@@ -6,21 +6,26 @@ title: 首页
 
 平时随手写的东西都放这儿——游戏折腾、工具脚本、踩坑记录，想到啥写啥。
 
+站点：https://damiao7758.github.io/notes/
+
 ## 游戏 GM
 
-- 2023-11-09 · [热血江湖手游内置GM命令+物品ID](articles/2023-11-09-rexuejianghu-gm.md)
-- 2023-11-04 · [大话西游手游 游戏内使用GM命令](articles/2023-11-04-dahuaxiyou-gm.md)
-- 2023-04-24 · [【百宝岁月西游】手游 开启内置GM方法](articles/2023-04-24-baibaosuiyue-xiyou-gm.md)
-- 2022-12-15 · [天书奇谈手游（3D版本）内置GM开启方法+GM命令](articles/2022-12-15-tianshuqitan-3d-gm.md)
-- 2022-06-09 · [天书奇谈手游GM命令+全物品ID](articles/2022-06-09-tianshuqitan-gm.md)
+- 2023-11-09 · [热血江湖手游内置GM命令+物品ID](articles/2023-11-09-rexuejianghu-gm.html)
+- 2023-11-04 · [大话西游手游 游戏内使用GM命令](articles/2023-11-04-dahuaxiyou-gm.html)
+- 2023-04-24 · [【百宝岁月西游】手游 开启内置GM方法](articles/2023-04-24-baibaosuiyue-xiyou-gm.html)
+- 2022-12-15 · [天书奇谈手游（3D版本）内置GM开启方法+GM命令](articles/2022-12-15-tianshuqitan-3d-gm.html)
+- 2022-06-09 · [天书奇谈手游GM命令+全物品ID](articles/2022-06-09-tianshuqitan-gm.html)
 
-## 目录说明
+## 目录
 
 ```
-articles/   文章正文（Markdown）
-assets/     文章配图，按文章分目录
+articles/          文章正文（Markdown）
+assets/            文章配图
+assets/css/        站点样式
+_layouts/          Jekyll 布局
+index.md           首页
 ```
 
 ---
 
-本站内容仅为个人学习记录，转载请注明出处；涉及第三方资源的部分均已在文中注明，如有侵权请联系删除。
+本站内容仅为个人学习记录，涉及第三方资源的部分均已在文中注明，如有侵权请联系删除。
