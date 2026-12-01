@@ -248,6 +248,8 @@ main { flex: 1 0 auto; padding: 2.4rem 0 3rem; }
 .post-meta time { font-family: var(--mono); letter-spacing: -.02em; }
 .dot { color: var(--line); }
 
+.readtime { font-variant-numeric: tabular-nums; }
+
 .tags { display: inline-flex; gap: .4rem; flex-wrap: wrap; }
 
 .tag {
