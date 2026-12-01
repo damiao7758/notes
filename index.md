@@ -21,19 +21,6 @@ articles/   文章正文（Markdown）
 assets/     文章配图，按文章分目录
 ```
 
-## 加一篇新文章
-
-1. 在 `articles/` 下建 `YYYY-MM-DD-英文短标题.md`，开头写 front matter：
-   ```markdown
-   ---
-   title: 标题
-   date: 2026-01-01
-   tags: [标签1, 标签2]
-   ---
-   ```
-2. 图片放 `assets/YYYY-MM-短标题/`，正文里用相对路径引用：`![说明](../assets/YYYY-MM-短标题/xxx.png)`
-3. 在本文「文章列表」里加一行（链接用 `.html`）。
-
 ---
 
 本站内容仅为个人学习记录，转载请注明出处；涉及第三方资源的部分均已在文中注明，如有侵权请联系删除。
