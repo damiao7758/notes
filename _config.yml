@@ -1,0 +1,10 @@
+title: 闲散文章
+description: 游戏折腾 / 工具脚本 / 踩坑记录
+lang: zh-CN
+theme: minima
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
