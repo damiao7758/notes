@@ -4,8 +4,14 @@ title: 首页
 ---
 
 <div class="intro">
-  <h1>闲散文章</h1>
+  <div class="eyebrow">持续更新中</div>
+  <h1>闲散<span class="accent">文章</span></h1>
   <p>平时随手写的东西都放这儿 —— 游戏折腾、工具脚本、踩坑记录，想到啥写啥。</p>
+  <div class="intro-stats">
+    <div><b>5</b><span>篇文章</span></div>
+    <div><b>1</b><span>个分类</span></div>
+    <div><b>2022</b><span>最早一篇</span></div>
+  </div>
 </div>
 
 <div class="section-title">游戏 GM</div>
@@ -13,32 +19,52 @@ title: 首页
 <ul class="post-list">
   <li>
     <a href="{{ '/articles/2023-11-09-rexuejianghu-gm.html' | relative_url }}">
-      <time>2023-11-09</time>
-      <span class="title">热血江湖手游内置GM命令+物品ID</span>
+      <span class="meta"><time>2023-11-09</time></span>
+      <span class="body">
+        <span class="title">热血江湖手游内置GM命令+物品ID</span>
+        <span class="chips"><span class="chip">手游</span><span class="chip">逆向</span><span class="chip">物品ID</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </li>
   <li>
     <a href="{{ '/articles/2023-11-04-dahuaxiyou-gm.html' | relative_url }}">
-      <time>2023-11-04</time>
-      <span class="title">大话西游手游 游戏内使用GM命令</span>
+      <span class="meta"><time>2023-11-04</time></span>
+      <span class="body">
+        <span class="title">大话西游手游 游戏内使用GM命令</span>
+        <span class="chips"><span class="chip">手游</span><span class="chip">服务端</span><span class="chip">TypeScript</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </li>
   <li>
     <a href="{{ '/articles/2023-04-24-baibaosuiyue-xiyou-gm.html' | relative_url }}">
-      <time>2023-04-24</time>
-      <span class="title">【百宝岁月西游】手游 开启内置GM方法</span>
+      <span class="meta"><time>2023-04-24</time></span>
+      <span class="body">
+        <span class="title">【百宝岁月西游】手游 开启内置GM方法</span>
+        <span class="chips"><span class="chip">手游</span><span class="chip">客户端</span><span class="chip">Lua</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </li>
   <li>
     <a href="{{ '/articles/2022-12-15-tianshuqitan-3d-gm.html' | relative_url }}">
-      <time>2022-12-15</time>
-      <span class="title">天书奇谈手游（3D版本）内置GM开启方法+GM命令</span>
+      <span class="meta"><time>2022-12-15</time></span>
+      <span class="body">
+        <span class="title">天书奇谈手游（3D版本）内置GM开启方法+GM命令</span>
+        <span class="chips"><span class="chip">手游</span><span class="chip">客户端</span><span class="chip">Lua</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </li>
   <li>
     <a href="{{ '/articles/2022-06-09-tianshuqitan-gm.html' | relative_url }}">
-      <time>2022-06-09</time>
-      <span class="title">天书奇谈手游GM命令+全物品ID</span>
+      <span class="meta"><time>2022-06-09</time></span>
+      <span class="body">
+        <span class="title">天书奇谈手游GM命令+全物品ID</span>
+        <span class="chips"><span class="chip">手游</span><span class="chip">GM命令</span><span class="chip">全物品ID</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </li>
 </ul>
