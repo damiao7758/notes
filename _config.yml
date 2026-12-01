@@ -1,10 +1,29 @@
 title: 闲散文章
 description: 游戏折腾 / 工具脚本 / 踩坑记录
 lang: zh-CN
-theme: minima
+author: 大王
+github: https://github.com/damiao7758
+url: https://damiao7758.github.io
+baseurl: /notes
+
 markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+
 defaults:
   - scope:
       path: ""
     values:
-      layout: page
+      layout: default
+  - scope:
+      path: "articles"
+    values:
+      layout: post
