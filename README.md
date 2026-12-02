@@ -12,8 +12,14 @@ title: 首页
 
 - 2026-03-16 · [百度超级链（XuperChain）上链与查询实践](articles/2026-03-16-xuperchain-chain-store.html)
 
+## 运维
+
+- 2025-06-24 · [用 Nginx + nginx-http-flv-module 搭一台自己的直播服务器](articles/2025-06-24-nginx-rtmp-live-server.html)
+
 ## 计算机视觉
 
+- 2025-09-16 · [仿百度「框选区域识别人数」：Tkinter + YOLOv8 做区域进出计数](articles/2025-09-16-region-people-counter.html)
+- 2025-08-13 · [用 face_recognition 做一个人脸识别小工具：从单张比对到持久化人脸库](articles/2025-08-13-face-recognition-tool.html)
 - 2025-08-07 · [YOLO 实时人数统计：从「能跑」到「跑得顺」的五个版本](articles/2025-08-07-yolo-people-count.html)
 
 ## 自动化
