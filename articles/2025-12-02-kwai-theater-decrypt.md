@@ -12,7 +12,7 @@ tags: [逆向, Android, 加密, 抓包]
 
 Fiddler 里打开首页接口 `/rest/e/tube/app/homepage`，响应体长这样：
 
-![Fiddler 抓包：响应体是一长串 Base64 字符](../../assets/2025-12-kwai-theater-decrypt/1764565780911-3bd16dc1-1a9d-4cdd-a455-2b7d4d407bba.png)
+![Fiddler 抓包：响应体是一长串 Base64 字符](../assets/2025-12-kwai-theater-decrypt/1764565780911-3bd16dc1-1a9d-4cdd-a455-2b7d4d407bba.png)
 
 `{"llsid":498022547489,"result":1,"errorMsg":"OK","hasMore":true,"data":"aB/JG+h0Oo..."}`
 
@@ -26,13 +26,13 @@ Fiddler 里打开首页接口 `/rest/e/tube/app/homepage`，响应体长这样�
 
 解开 APK，把 dex 全拖进 jadx，搜响应里独有的字段 `llsid`：
 
-![jadx 搜索 llsid](../../assets/2025-12-kwai-theater-decrypt/1764565944008-73fdb0a1-c5ac-459d-bcb0-232271753fdc.png)
+![jadx 搜索 llsid](../assets/2025-12-kwai-theater-decrypt/1764565944008-73fdb0a1-c5ac-459d-bcb0-232271753fdc.png)
 
 一堆结果，但包名一眼就能看出主战场：`com.kwai.theater.*`。
 
 看到 JSON 就想到响应模型，接着搜 `getResponseData`：
 
-![搜索 getResponseData](../../assets/2025-12-kwai-theater-decrypt/1764566719895-cfae56fb-ab4e-4ea5-b413-02f5b48a4d1c.png)
+![搜索 getResponseData](../assets/2025-12-kwai-theater-decrypt/1764566719895-cfae56fb-ab4e-4ea5-b413-02f5b48a4d1c.png)
 
 结果里有几条明确的线索：
 
@@ -44,7 +44,7 @@ com.kwai.theater.framework.core.response.model.BaseResultData.parseJson(JSONObje
 
 `BaseResultData` 是所有响应的基类，里面有 `parseJson`，再往上找调用它的地方，就能看到：
 
-![调用链：baseToJson / parseJson / setLlsid](../../assets/2025-12-kwai-theater-decrypt/1764566514959-b2cf6128-1e01-46ac-b618-7eab4279c683.png)
+![调用链：baseToJson / parseJson / setLlsid](../assets/2025-12-kwai-theater-decrypt/1764566514959-b2cf6128-1e01-46ac-b618-7eab4279c683.png)
 
 ```java
 // BaseResultData.parseJson 里对 data 字段的处理
@@ -55,11 +55,11 @@ JSONObject jsonObject = new JSONObject(responseData);
 
 链条串起来了：**网络层拿到原始响应 → 把 `data` 交给 `getResponseData` 解密 → 结果当成 JSONObject 解析**。所以只需要看 `getResponseData` 的实现。
 
-![BaseResultData 类结构](../../assets/2025-12-kwai-theater-decrypt/1764566682404-bd5541ed-653b-42e3-b0ee-86f4507f9939.png)
+![BaseResultData 类结构](../assets/2025-12-kwai-theater-decrypt/1764566682404-bd5541ed-653b-42e3-b0ee-86f4507f9939.png)
 
 点进 `com.kwai.theater.framework.core.encrypt.A`：
 
-![encrypt.A 类](../../assets/2025-12-kwai-theater-decrypt/1764567351708-5f94e4d0-6a33-482c-af41-d2eea2b0dd76.png)
+![encrypt.A 类](../assets/2025-12-kwai-theater-decrypt/1764567351708-5f94e4d0-6a33-482c-af41-d2eea2b0dd76.png)
 
 实现短得可怜：
 
@@ -80,7 +80,7 @@ public static String c(String str) {
 }
 ```
 
-![EncryptUtils 的 b()/c()/d() 实际代码](../../assets/2025-12-kwai-theater-decrypt/1764567411940-ee54bcee-981d-4a75-9ea2-c61abdf25c19.png)
+![EncryptUtils 的 b()/c()/d() 实际代码](../assets/2025-12-kwai-theater-decrypt/1764567411940-ee54bcee-981d-4a75-9ea2-c61abdf25c19.png)
 
 截图里还藏了一个细节：`b()` 里判断 `str.startsWith("SOAKK/DS")`，命中就先 `substring(8)` 剥掉这个 8 字符前缀再解。也就是说密文有两种形态 —— 带前缀和不带前缀，写解密脚本时两种都得兼容，不然会解出乱码。
 
@@ -90,11 +90,11 @@ public static String c(String str) {
 
 把整个 `EncryptUtils` 类丢给 AI 分析时，它第一句话就点出了缺口：
 
-![AI 分析：缺密钥生成实现](../../assets/2025-12-kwai-theater-decrypt/1764567466604-a2d67dad-6c0a-4856-b742-90a96d21e86a.png)
+![AI 分析：缺密钥生成实现](../assets/2025-12-kwai-theater-decrypt/1764567466604-a2d67dad-6c0a-4856-b742-90a96d21e86a.png)
 
 `com.kwai.theater.framework.network.EncryptUtils` 里有个按 id 取密钥的方法：
 
-![EncryptUtils 类源码](../../assets/2025-12-kwai-theater-decrypt/1764567487782-91d078fc-56df-48ca-9abe-6a218bb6d780.png)
+![EncryptUtils 类源码](../assets/2025-12-kwai-theater-decrypt/1764567487782-91d078fc-56df-48ca-9abe-6a218bb6d780.png)
 
 ```java
 public static final int TYPE_AES_KEY       = 0;
@@ -118,7 +118,7 @@ public static String a(int i10) {
 
 密钥是**按名字从资源里读出来的字符串**，不是常量。顺着资源文件名找，会发现一张很可疑的图：`ksad_common_encrypt_image.png` —— 名字叫「加密图」，但内容是一张 80×80 的纯色图，看着什么都没存。
 
-![关键细节：密钥不是硬编码，而是 PNG 隐写](../../assets/2025-12-kwai-theater-decrypt/1764567575595-ca88ba5e-c83a-4d6f-843a-4df58ebb3f87.png)
+![关键细节：密钥不是硬编码，而是 PNG 隐写](../assets/2025-12-kwai-theater-decrypt/1764567575595-ca88ba5e-c83a-4d6f-843a-4df58ebb3f87.png)
 
 实际上它把密钥塞进了 **PNG 的 iTXt 文本块**里。这是很常见的隐写手法：PNG 规范允许任意数量的 `tEXt`/`iTXt` 块，看图软件全部忽略，但代码能读出来。
 
@@ -163,7 +163,7 @@ rsa_private_key-> ************************ (Base64，本文脱敏)
 
 用十六进制看原图更直观，`iTXt` 块一个挨一个排着：
 
-![PNG 十六进制，能看到 iTXt 块里的关键字](../../assets/2025-12-kwai-theater-decrypt/1764568039750-ebc5db58-0846-42e0-b59e-c4dd0b9c7352.png)
+![PNG 十六进制，能看到 iTXt 块里的关键字](../assets/2025-12-kwai-theater-decrypt/1764568039750-ebc5db58-0846-42e0-b59e-c4dd0b9c7352.png)
 
 > 提取脚本一开始只按 `\x00` 切 5 段，把「压缩标志」和「压缩方法」当成同一段了，导致压缩标志判断永远不成立。iTXt 是 6 段，这点跟 `tEXt` 不一样，容易踩。
 
@@ -349,7 +349,7 @@ if __name__ == "__main__":
 
 `secretkey` 看起来是 32 位 MD5 值，`sign` 是另外算的，跟 `EncryptUtils.signRequest()` 相关。这块要逆的东西比响应解密多不少（签名原文拼装顺序、时间戳、设备号参与方式），暂时没时间搞。
 
-![这个类同时管解密和签名：上面是 getResponseData，最下面是空的 signRequest](../../assets/2025-12-kwai-theater-decrypt/1764567376066-3a6934b9-ccc9-40e0-a299-888f0bcfc91f.png)
+![这个类同时管解密和签名：上面是 getResponseData，最下面是空的 signRequest](../assets/2025-12-kwai-theater-decrypt/1764567376066-3a6934b9-ccc9-40e0-a299-888f0bcfc91f.png)
 
 所以结论是：**能看，不能请求**。要真正复刻客户端得把签名也拿下。
 
