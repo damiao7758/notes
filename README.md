@@ -28,6 +28,7 @@ title: 首页
 
 ## 逆向分析
 
+- 2026-05-06 · [某场馆预约小程序接口分析：AES nonce、两类验证码与下单链路](articles/2026-05-06-museum-booking-api-analysis.html)
 - 2025-12-02 · [某短剧 App（快手系）响应解密：密钥藏在 PNG 里](articles/2025-12-02-kwai-theater-decrypt.html)
 - 2025-06-04 · [某直播源 App 加密 JS 还原（极速播 / 电视大全）](articles/2025-06-04-jsdecode-live.html)
 
