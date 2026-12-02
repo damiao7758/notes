@@ -52,10 +52,13 @@
     <button class="dock-btn dock-top" id="topBtn" type="button" aria-label="回到顶部" data-tip="回到顶部">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
     </button>
+    <button class="dock-btn dock-list" id="listBtn" type="button" aria-label="收藏夹" aria-expanded="false" data-tip="收藏夹">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9.5a2 2 0 0 1 2 2V20l-6.75-4.2L4 20V6.5a2 2 0 0 1 2-2z"/></svg>
+      <span class="dock-badge" id="favBadge" hidden>0</span>
+    </button>
     <button class="dock-btn dock-fav" id="favBtn" type="button" aria-label="收藏" data-tip="收藏">
       <svg class="star-line" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>
       <svg class="star-fill" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>
-      <span class="dock-badge" id="favBadge" hidden>0</span>
     </button>
   </div>
 
@@ -199,6 +202,7 @@
     /* ---------- 收藏 ---------- */
     var KEY = 'notes:favs';
     var favBtn = document.getElementById('favBtn');
+    var listBtn = document.getElementById('listBtn');
     var favBadge = document.getElementById('favBadge');
     var favPanel = document.getElementById('favPanel');
     var favList = document.getElementById('favList');
@@ -236,7 +240,7 @@
       if (!favBadge) return;
       favBadge.textContent = n;
       favBadge.hidden = n === 0;
-      if (favBtn) favBtn.classList.toggle('has-items', n > 0);
+      if (listBtn) listBtn.classList.toggle('has-items', n > 0);
     }
 
     function renderPanel() {
@@ -282,7 +286,7 @@
     }
 
     function togglePanel(force) {
-      if (!favPanel) return;
+      if (!favPanel || !listBtn) return;
       var show = typeof force === 'boolean' ? force : favPanel.hidden;
       if (show) {
         renderPanel();
@@ -292,9 +296,11 @@
         favPanel.classList.remove('is-on');
         setTimeout(function () { favPanel.hidden = true; }, 140);
       }
-      if (favBtn) favBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      listBtn.classList.toggle('is-open', show);
+      listBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
     }
 
+    // 星标：只负责收藏 / 取消收藏
     if (favBtn) {
       favBtn.addEventListener('click', function (ev) {
         ev.stopPropagation();
@@ -315,6 +321,15 @@
           toast('已加入收藏');
         }
         renderBadge(); syncStar();
+        if (favPanel && !favPanel.hidden) renderPanel();
+      });
+    }
+
+    // 收藏夹：只负责开关面板
+    if (listBtn) {
+      listBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        togglePanel();
       });
     }
 
@@ -327,7 +342,8 @@
     // 点空白处 / ESC 关闭面板
     document.addEventListener('click', function (ev) {
       if (!favPanel || favPanel.hidden) return;
-      if (favPanel.contains(ev.target) || (favBtn && favBtn.contains(ev.target))) return;
+      if (favPanel.contains(ev.target)) return;
+      if (listBtn && listBtn.contains(ev.target)) return;
       togglePanel(false);
     });
     document.addEventListener('keydown', function (ev) {
@@ -342,7 +358,6 @@
 
     function onScroll() {
       if (topBtn) topBtn.classList.toggle('is-active', window.scrollY > 320);
-      if (favBtn) favBtn.classList.toggle('lift', window.scrollY > 320);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
