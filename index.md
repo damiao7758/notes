@@ -8,7 +8,7 @@ title: 首页
   <h1>闲散<span class="accent">文章</span></h1>
   <p>平时随手写的东西都放这儿 —— 游戏折腾、工具脚本、踩坑记录，想到啥写啥。</p>
   <div class="intro-stats">
-    <div><b>14</b><span>篇文章</span></div>
+    <div><b>15</b><span>篇文章</span></div>
     <div><b>6</b><span>个分类</span></div>
     <div><b>2022</b><span>最早一篇</span></div>
   </div>
@@ -32,6 +32,16 @@ title: 首页
 <div class="section-title">运维</div>
 
 <ul class="post-list">
+  <li>
+    <a href="{{ '/articles/2026-06-09-kotlin-openresty-prometheus.html' | relative_url }}">
+      <span class="meta"><time>2026-06-09</time></span>
+      <span class="body">
+        <span class="title">Kotlin 项目接入 OpenResty + Prometheus + Grafana 全链路监控</span>
+        <span class="chips"><span class="chip">Kotlin</span><span class="chip">Prometheus</span><span class="chip">OpenResty</span><span class="chip">监控</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </li>
   <li>
     <a href="{{ '/articles/2025-06-24-nginx-rtmp-live-server.html' | relative_url }}">
       <span class="meta"><time>2025-06-24</time></span>
