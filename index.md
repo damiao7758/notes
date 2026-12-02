@@ -8,8 +8,8 @@ title: 首页
   <h1>闲散<span class="accent">文章</span></h1>
   <p>平时随手写的东西都放这儿 —— 游戏折腾、工具脚本、踩坑记录，想到啥写啥。</p>
   <div class="intro-stats">
-    <div><b>9</b><span>篇文章</span></div>
-    <div><b>4</b><span>个分类</span></div>
+    <div><b>10</b><span>篇文章</span></div>
+    <div><b>5</b><span>个分类</span></div>
     <div><b>2022</b><span>最早一篇</span></div>
   </div>
 </div>
@@ -38,6 +38,21 @@ title: 首页
       <span class="body">
         <span class="title">YOLO 实时人数统计：从「能跑」到「跑得顺」的五个版本</span>
         <span class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">OpenCV</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </li>
+</ul>
+
+<div class="section-title">自动化</div>
+
+<ul class="post-list">
+  <li>
+    <a href="{{ '/articles/2025-09-11-jeecg-ocr-order-audit.html' | relative_url }}">
+      <span class="meta"><time>2025-09-11</time></span>
+      <span class="body">
+        <span class="title">自动登录 + OCR 比对订单：把人工核对报表这件事自动化</span>
+        <span class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">JeecgBoot</span></span>
       </span>
       <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
