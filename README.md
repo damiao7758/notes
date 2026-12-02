@@ -8,6 +8,10 @@ title: 首页
 
 站点：https://damiao7758.github.io/notes/
 
+## 区块链
+
+- 2026-03-16 · [百度超级链（XuperChain）上链与查询实践](articles/2026-03-16-xuperchain-chain-store.html)
+
 ## 游戏 GM
 
 - 2023-11-09 · [热血江湖手游内置GM命令+物品ID](articles/2023-11-09-rexuejianghu-gm.html)
