@@ -14,6 +14,7 @@ title: 首页
 
 ## 运维
 
+- 2026-06-09 · [Kotlin 项目接入 OpenResty + Prometheus + Grafana 全链路监控](articles/2026-06-09-kotlin-openresty-prometheus.html)
 - 2025-06-24 · [用 Nginx + nginx-http-flv-module 搭一台自己的直播服务器](articles/2025-06-24-nginx-rtmp-live-server.html)
 
 ## 计算机视觉
