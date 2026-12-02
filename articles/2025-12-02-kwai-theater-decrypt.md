@@ -44,6 +44,8 @@ com.kwai.theater.framework.core.response.model.BaseResultData.parseJson(JSONObje
 
 `BaseResultData` 是所有响应的基类，里面有 `parseJson`，再往上找调用它的地方，就能看到：
 
+![调用链：baseToJson / parseJson / setLlsid](../../assets/2025-12-kwai-theater-decrypt/1764566514959-b2cf6128-1e01-46ac-b618-7eab4279c683.png)
+
 ```java
 // BaseResultData.parseJson 里对 data 字段的处理
 String responseData = ((IPluginRequestService) ServiceProvider.b(I.class))
@@ -78,9 +80,17 @@ public static String c(String str) {
 }
 ```
 
+![EncryptUtils 的 b()/c()/d() 实际代码](../../assets/2025-12-kwai-theater-decrypt/1764567411940-ee54bcee-981d-4a75-9ea2-c61abdf25c19.png)
+
+截图里还藏了一个细节：`b()` 里判断 `str.startsWith("SOAKK/DS")`，命中就先 `substring(8)` 剥掉这个 8 字符前缀再解。也就是说密文有两种形态 —— 带前缀和不带前缀，写解密脚本时两种都得兼容，不然会解出乱码。
+
 到这一步能确认是**对称加密**，但密钥哪来的？`EncryptUtils.a()` 是个空壳调用，看不到硬编码常量。
 
 ## 三、密钥不在代码里，在 PNG 里
+
+把整个 `EncryptUtils` 类丢给 AI 分析时，它第一句话就点出了缺口：
+
+![AI 分析：缺密钥生成实现](../../assets/2025-12-kwai-theater-decrypt/1764567466604-a2d67dad-6c0a-4856-b742-90a96d21e86a.png)
 
 `com.kwai.theater.framework.network.EncryptUtils` 里有个按 id 取密钥的方法：
 
@@ -107,6 +117,8 @@ public static String a(int i10) {
 ```
 
 密钥是**按名字从资源里读出来的字符串**，不是常量。顺着资源文件名找，会发现一张很可疑的图：`ksad_common_encrypt_image.png` —— 名字叫「加密图」，但内容是一张 80×80 的纯色图，看着什么都没存。
+
+![关键细节：密钥不是硬编码，而是 PNG 隐写](../../assets/2025-12-kwai-theater-decrypt/1764567575595-ca88ba5e-c83a-4d6f-843a-4df58ebb3f87.png)
 
 实际上它把密钥塞进了 **PNG 的 iTXt 文本块**里。这是很常见的隐写手法：PNG 规范允许任意数量的 `tEXt`/`iTXt` 块，看图软件全部忽略，但代码能读出来。
 
@@ -336,6 +348,8 @@ if __name__ == "__main__":
 ```
 
 `secretkey` 看起来是 32 位 MD5 值，`sign` 是另外算的，跟 `EncryptUtils.signRequest()` 相关。这块要逆的东西比响应解密多不少（签名原文拼装顺序、时间戳、设备号参与方式），暂时没时间搞。
+
+![这个类同时管解密和签名：上面是 getResponseData，最下面是空的 signRequest](../../assets/2025-12-kwai-theater-decrypt/1764567376066-3a6934b9-ccc9-40e0-a299-888f0bcfc91f.png)
 
 所以结论是：**能看，不能请求**。要真正复刻客户端得把签名也拿下。
 
