@@ -12,6 +12,12 @@ title: 首页
 
 - 2026-03-16 · [百度超级链（XuperChain）上链与查询实践](articles/2026-03-16-xuperchain-chain-store.html)
 
+## 后端开发
+
+- 2026-09-04 · [e签宝 SaaS V3 API 接入：Kotlin 项目对接流程模板签署](articles/2026-09-04-esign-saas-v3-integration.html)
+- 2025-11-22 · [随机唯一码生成：16 位明文 + AES 加密成 26 位密文](articles/2025-11-22-unique-code-generator.html)
+- 2025-10-28 · [自定义 MyBatis 拦截器：自动给指定表拼过滤条件](articles/2025-10-28-mybatis-table-filter-interceptor.html)
+
 ## 运维
 
 - 2026-06-09 · [Kotlin 项目接入 OpenResty + Prometheus + Grafana 全链路监控](articles/2026-06-09-kotlin-openresty-prometheus.html)
