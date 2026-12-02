@@ -12,6 +12,10 @@ title: 首页
 
 - 2026-03-16 · [百度超级链（XuperChain）上链与查询实践](articles/2026-03-16-xuperchain-chain-store.html)
 
+## 逆向分析
+
+- 2025-06-04 · [某直播源 App 加密 JS 还原（极速播 / 电视大全）](articles/2025-06-04-jsdecode-live.html)
+
 ## 游戏 GM
 
 - 2023-11-09 · [热血江湖手游内置GM命令+物品ID](articles/2023-11-09-rexuejianghu-gm.html)
