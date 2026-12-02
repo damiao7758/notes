@@ -12,6 +12,10 @@ title: 首页
 
 - 2026-03-16 · [百度超级链（XuperChain）上链与查询实践](articles/2026-03-16-xuperchain-chain-store.html)
 
+## 计算机视觉
+
+- 2025-08-07 · [YOLO 实时人数统计：从「能跑」到「跑得顺」的五个版本](articles/2025-08-07-yolo-people-count.html)
+
 ## 逆向分析
 
 - 2025-06-04 · [某直播源 App 加密 JS 还原（极速播 / 电视大全）](articles/2025-06-04-jsdecode-live.html)
