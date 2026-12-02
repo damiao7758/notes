@@ -18,6 +18,7 @@ title: 首页
 
 ## 逆向分析
 
+- 2025-12-02 · [某短剧 App（快手系）响应解密：密钥藏在 PNG 里](articles/2025-12-02-kwai-theater-decrypt.html)
 - 2025-06-04 · [某直播源 App 加密 JS 还原（极速播 / 电视大全）](articles/2025-06-04-jsdecode-live.html)
 
 ## 游戏 GM
