@@ -16,6 +16,10 @@ title: 首页
 
 - 2025-08-07 · [YOLO 实时人数统计：从「能跑」到「跑得顺」的五个版本](articles/2025-08-07-yolo-people-count.html)
 
+## 自动化
+
+- 2025-09-11 · [自动登录 + OCR 比对订单：把人工核对报表这件事自动化](articles/2025-09-11-jeecg-ocr-order-audit.html)
+
 ## 逆向分析
 
 - 2025-12-02 · [某短剧 App（快手系）响应解密：密钥藏在 PNG 里](articles/2025-12-02-kwai-theater-decrypt.html)
