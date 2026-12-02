@@ -809,6 +809,14 @@ html { scroll-padding-top: var(--anchor-pad); }
 }
 .dock-btn:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
 
+/* 收藏夹 */
+.dock-list.is-open {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.dock-list.has-items { color: var(--fg); }
+
 /* 收藏星标 */
 .star-fill { display: none; }
 .dock-fav.is-on { color: #e39b2e; border-color: color-mix(in srgb, #e39b2e 50%, var(--line)); }
