@@ -8,11 +8,26 @@ title: 首页
   <h1>闲散<span class="accent">文章</span></h1>
   <p>平时随手写的东西都放这儿 —— 游戏折腾、工具脚本、踩坑记录，想到啥写啥。</p>
   <div class="intro-stats">
-    <div><b>5</b><span>篇文章</span></div>
-    <div><b>1</b><span>个分类</span></div>
+    <div><b>6</b><span>篇文章</span></div>
+    <div><b>2</b><span>个分类</span></div>
     <div><b>2022</b><span>最早一篇</span></div>
   </div>
 </div>
+
+<div class="section-title">区块链</div>
+
+<ul class="post-list">
+  <li>
+    <a href="{{ '/articles/2026-03-16-xuperchain-chain-store.html' | relative_url }}">
+      <span class="meta"><time>2026-03-16</time></span>
+      <span class="body">
+        <span class="title">百度超级链（XuperChain）上链与查询实践</span>
+        <span class="chips"><span class="chip">区块链</span><span class="chip">Kotlin</span><span class="chip">Spring Boot</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </li>
+</ul>
 
 <div class="section-title">游戏 GM</div>
 
