@@ -8,8 +8,8 @@ title: 首页
   <h1>闲散<span class="accent">文章</span></h1>
   <p>平时随手写的东西都放这儿 —— 游戏折腾、工具脚本、踩坑记录，想到啥写啥。</p>
   <div class="intro-stats">
-    <div><b>10</b><span>篇文章</span></div>
-    <div><b>5</b><span>个分类</span></div>
+    <div><b>13</b><span>篇文章</span></div>
+    <div><b>6</b><span>个分类</span></div>
     <div><b>2022</b><span>最早一篇</span></div>
   </div>
 </div>
@@ -29,9 +29,44 @@ title: 首页
   </li>
 </ul>
 
+<div class="section-title">运维</div>
+
+<ul class="post-list">
+  <li>
+    <a href="{{ '/articles/2025-06-24-nginx-rtmp-live-server.html' | relative_url }}">
+      <span class="meta"><time>2025-06-24</time></span>
+      <span class="body">
+        <span class="title">用 Nginx + nginx-http-flv-module 搭一台自己的直播服务器</span>
+        <span class="chips"><span class="chip">Nginx</span><span class="chip">RTMP</span><span class="chip">HLS</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </li>
+</ul>
+
 <div class="section-title">计算机视觉</div>
 
 <ul class="post-list">
+  <li>
+    <a href="{{ '/articles/2025-09-16-region-people-counter.html' | relative_url }}">
+      <span class="meta"><time>2025-09-16</time></span>
+      <span class="body">
+        <span class="title">仿百度「框选区域识别人数」：Tkinter + YOLOv8 做区域进出计数</span>
+        <span class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">目标跟踪</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </li>
+  <li>
+    <a href="{{ '/articles/2025-08-13-face-recognition-tool.html' | relative_url }}">
+      <span class="meta"><time>2025-08-13</time></span>
+      <span class="body">
+        <span class="title">用 face_recognition 做一个人脸识别小工具：从单张比对到持久化人脸库</span>
+        <span class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">人脸识别</span></span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </li>
   <li>
     <a href="{{ '/articles/2025-08-07-yolo-people-count.html' | relative_url }}">
       <span class="meta"><time>2025-08-07</time></span>
