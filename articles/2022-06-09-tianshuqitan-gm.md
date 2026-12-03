@@ -4,11 +4,11 @@ date: 2022-06-09
 tags: [游戏GM, 手游, 逆向]
 ---
 
-![图1](../assets/2022-06-tianshuqitan-gm/8d4363d73481dd77c5a3c2c47b451ccd2d84aa78.jpg)
+<picture><source srcset="../assets/2022-06-tianshuqitan-gm/8d4363d73481dd77c5a3c2c47b451ccd2d84aa78.webp" type="image/webp"><img src="../assets/2022-06-tianshuqitan-gm/8d4363d73481dd77c5a3c2c47b451ccd2d84aa78.jpg" alt="图1" loading="lazy" decoding="async"></picture>
 
-![图2](../assets/2022-06-tianshuqitan-gm/bb6e0da2914e5a8fae525f23df7b15188dc789ec.jpg)
+<picture><source srcset="../assets/2022-06-tianshuqitan-gm/bb6e0da2914e5a8fae525f23df7b15188dc789ec.webp" type="image/webp"><img src="../assets/2022-06-tianshuqitan-gm/bb6e0da2914e5a8fae525f23df7b15188dc789ec.jpg" alt="图2" loading="lazy" decoding="async"></picture>
 
-![图3](../assets/2022-06-tianshuqitan-gm/d2d59d4a50b031b933cf9fad60076e99b2707e5d.jpg)
+<picture><source srcset="../assets/2022-06-tianshuqitan-gm/d2d59d4a50b031b933cf9fad60076e99b2707e5d.webp" type="image/webp"><img src="../assets/2022-06-tianshuqitan-gm/d2d59d4a50b031b933cf9fad60076e99b2707e5d.jpg" alt="图3" loading="lazy" decoding="async"></picture>
 
 有两种天书奇谈手游 GM命令对应的是图片上这种
 
@@ -40,7 +40,7 @@ GM命令 (需要组队模式 在队伍 频道 输入 ！注意空格！)
 
 (30281是GM武器)
 
-![图4](../assets/2022-06-tianshuqitan-gm/4adb9255ada5b97061e610b682b8636764fe50ed.png)
+<picture><source srcset="../assets/2022-06-tianshuqitan-gm/4adb9255ada5b97061e610b682b8636764fe50ed.webp" type="image/webp"><img src="../assets/2022-06-tianshuqitan-gm/4adb9255ada5b97061e610b682b8636764fe50ed.png" alt="图4" loading="lazy" decoding="async"></picture>
 
 全物品ID
 

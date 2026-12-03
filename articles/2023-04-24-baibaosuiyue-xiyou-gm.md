@@ -4,7 +4,7 @@ date: 2023-04-24
 tags: [游戏GM, 手游, 逆向]
 ---
 
-![图1](../assets/2023-04-baibaosuiyue-xiyou-gm/169a25c4981e458aaed6f9b02e9a88ecf2658992.jpg)
+<picture><source srcset="../assets/2023-04-baibaosuiyue-xiyou-gm/169a25c4981e458aaed6f9b02e9a88ecf2658992.webp" type="image/webp"><img src="../assets/2023-04-baibaosuiyue-xiyou-gm/169a25c4981e458aaed6f9b02e9a88ecf2658992.jpg" alt="图1" loading="lazy" decoding="async"></picture>
 
 GM控制台
 
@@ -72,7 +72,7 @@ function CMainMenu:SetBtnShow()
 
 OK，到这就按照教程正常走即可，我们只需要改动这两处。走完教程后打开游戏，在左下角 好友 旁边会有一个GM 图标，如图，点击后显示控制台,可以输入GM命令。具体GM命令看下方附录
 
-![图2](../assets/2023-04-baibaosuiyue-xiyou-gm/63342866f04d726aadd1fc28c537e69b1fb22f97.jpg)
+<picture><source srcset="../assets/2023-04-baibaosuiyue-xiyou-gm/63342866f04d726aadd1fc28c537e69b1fb22f97.webp" type="image/webp"><img src="../assets/2023-04-baibaosuiyue-xiyou-gm/63342866f04d726aadd1fc28c537e69b1fb22f97.jpg" alt="图2" loading="lazy" decoding="async"></picture>
 
 GM按钮
 
@@ -129,11 +129,11 @@ queryplayermaxgold          --显示当前服务器谁的仙玉最多
 命令太多了，捡着看了几个，其余命令看下面文件吧
 ```
 
-![图3](../assets/2023-04-baibaosuiyue-xiyou-gm/4b322d9ab6d3059167d5605f081ee5ca178dd7a6.jpg)
+<picture><source srcset="../assets/2023-04-baibaosuiyue-xiyou-gm/4b322d9ab6d3059167d5605f081ee5ca178dd7a6.webp" type="image/webp"><img src="../assets/2023-04-baibaosuiyue-xiyou-gm/4b322d9ab6d3059167d5605f081ee5ca178dd7a6.jpg" alt="图3" loading="lazy" decoding="async"></picture>
 
 添加物品代码
 
-![图4](../assets/2023-04-baibaosuiyue-xiyou-gm/9a9985d213a7d074b11d93a327bcf6d48434e5fb.jpg)
+<picture><source srcset="../assets/2023-04-baibaosuiyue-xiyou-gm/9a9985d213a7d074b11d93a327bcf6d48434e5fb.webp" type="image/webp"><img src="../assets/2023-04-baibaosuiyue-xiyou-gm/9a9985d213a7d074b11d93a327bcf6d48434e5fb.jpg" alt="图4" loading="lazy" decoding="async"></picture>
 
 添加成功
 

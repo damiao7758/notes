@@ -1550,3 +1550,10 @@ html { scroll-padding-top: var(--anchor-pad); }
   .footer-stats { gap: 1.2rem; }
   .footer-stats div { align-items: flex-start; }
 }
+
+/* ---------- WebP <picture> ---------- */
+.post-body picture {
+  display: block;
+  margin: 1.6rem auto;
+}
+.post-body picture img { margin: 0 auto; }

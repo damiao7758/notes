@@ -6,7 +6,7 @@ tags: [游戏GM, 手游, 逆向]
 
 # 天书奇谈手游（3D版本）内置GM开启方法+GM命令
 
-![内置GM控制台](../assets/2022-12-tianshuqitan-gm/50386f1778e454e0c97d59bfe4255b357d8c47f1.jpg)
+<picture><source srcset="../assets/2022-12-tianshuqitan-gm/50386f1778e454e0c97d59bfe4255b357d8c47f1.webp" type="image/webp"><img src="../assets/2022-12-tianshuqitan-gm/50386f1778e454e0c97d59bfe4255b357d8c47f1.jpg" alt="内置GM控制台" loading="lazy" decoding="async"></picture>
 
 之前发布了那个版本的天书奇谈GM命令专栏，最近这个3D版本的好多人玩，发现有内置GM，开启后如图所示（网页后台的也可以用，内置的还是方便些）。
 
@@ -63,7 +63,7 @@ tags: [游戏GM, 手游, 逆向]
 
 安装完后再次进游戏，左下角聊天窗口右边就会有一个小齿轮图标，点开就是内置GM面板。
 
-![小齿轮入口](../assets/2022-12-tianshuqitan-gm/03762cb8dbc0bf253dc0f70070a1cb89b86aa4cb.png)
+<picture><source srcset="../assets/2022-12-tianshuqitan-gm/03762cb8dbc0bf253dc0f70070a1cb89b86aa4cb.webp" type="image/webp"><img src="../assets/2022-12-tianshuqitan-gm/03762cb8dbc0bf253dc0f70070a1cb89b86aa4cb.png" alt="小齿轮入口" loading="lazy" decoding="async"></picture>
 
 **GM内置面板**
 
@@ -93,8 +93,8 @@ tags: [游戏GM, 手游, 逆向]
 
    （获得物品那个，你要先点一下，获得物品那个命令，不要执行，再去找任务装备里面点一下装备，最后加数量，如 `@give me item 3021 1`）得是带数量才能成功获得。
 
-![获得灵石](../assets/2022-12-tianshuqitan-gm/83e359fc83eae2e312b7c60c4ffc6a80a50a01b4.jpg)
+<picture><source srcset="../assets/2022-12-tianshuqitan-gm/83e359fc83eae2e312b7c60c4ffc6a80a50a01b4.webp" type="image/webp"><img src="../assets/2022-12-tianshuqitan-gm/83e359fc83eae2e312b7c60c4ffc6a80a50a01b4.jpg" alt="获得灵石" loading="lazy" decoding="async"></picture>
 
-![获得金子](../assets/2022-12-tianshuqitan-gm/5c996af69224657684d806d11333890f06e3deff.jpg)
+<picture><source srcset="../assets/2022-12-tianshuqitan-gm/5c996af69224657684d806d11333890f06e3deff.webp" type="image/webp"><img src="../assets/2022-12-tianshuqitan-gm/5c996af69224657684d806d11333890f06e3deff.jpg" alt="获得金子" loading="lazy" decoding="async"></picture>
 
-![获得装备](../assets/2022-12-tianshuqitan-gm/482092ff880a152b18d504cbc8896f7b9670f838.jpg)
+<picture><source srcset="../assets/2022-12-tianshuqitan-gm/482092ff880a152b18d504cbc8896f7b9670f838.webp" type="image/webp"><img src="../assets/2022-12-tianshuqitan-gm/482092ff880a152b18d504cbc8896f7b9670f838.jpg" alt="获得装备" loading="lazy" decoding="async"></picture>

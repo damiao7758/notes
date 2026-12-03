@@ -4,7 +4,7 @@ date: 2023-11-09
 tags: [游戏GM, 手游, 逆向]
 ---
 
-![图1](../assets/2023-11-rexuejianghu-gm/38e2ec94438e4898653623419690b8b614395910.png)
+<picture><source srcset="../assets/2023-11-rexuejianghu-gm/38e2ec94438e4898653623419690b8b614395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/38e2ec94438e4898653623419690b8b614395910.png" alt="图1" loading="lazy" decoding="async"></picture>
 
 本次实验版本
 
@@ -42,23 +42,23 @@ GM指令均为 @# 开头
 @#i3k
 ```
 
-![图2](../assets/2023-11-rexuejianghu-gm/4a4a2b990ea278bbd1b6c43c23c5c54614395910.png)
+<picture><source srcset="../assets/2023-11-rexuejianghu-gm/4a4a2b990ea278bbd1b6c43c23c5c54614395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/4a4a2b990ea278bbd1b6c43c23c5c54614395910.png" alt="图2" loading="lazy" decoding="async"></picture>
 
 增加经验
 
-![图3](../assets/2023-11-rexuejianghu-gm/f19e94b804bc7e16c23547b5c390252814395910.png)
+<picture><source srcset="../assets/2023-11-rexuejianghu-gm/f19e94b804bc7e16c23547b5c390252814395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/f19e94b804bc7e16c23547b5c390252814395910.png" alt="图3" loading="lazy" decoding="async"></picture>
 
 邮件物品
 
-![图4](../assets/2023-11-rexuejianghu-gm/78a018cce73248973edd0896ccc4efe114395910.png)
+<picture><source srcset="../assets/2023-11-rexuejianghu-gm/78a018cce73248973edd0896ccc4efe114395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/78a018cce73248973edd0896ccc4efe114395910.png" alt="图4" loading="lazy" decoding="async"></picture>
 
 后台
 
-![图5](../assets/2023-11-rexuejianghu-gm/1ec4d02ce182c9e9e2646d52cbbced8a14395910.png)
+<picture><source srcset="../assets/2023-11-rexuejianghu-gm/1ec4d02ce182c9e9e2646d52cbbced8a14395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/1ec4d02ce182c9e9e2646d52cbbced8a14395910.png" alt="图5" loading="lazy" decoding="async"></picture>
 
 部分按钮未生效
 
-![图6](../assets/2023-11-rexuejianghu-gm/df46bbf53e5a3b595151ed223138d2c414395910.png)
+<picture><source srcset="../assets/2023-11-rexuejianghu-gm/df46bbf53e5a3b595151ed223138d2c414395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/df46bbf53e5a3b595151ed223138d2c414395910.png" alt="图6" loading="lazy" decoding="async"></picture>
 
 魅力功能可用
 

@@ -293,13 +293,13 @@ prometheus.exe --config.file=prometheus.yml
 
 浏览器打开 `http://127.0.0.1:9090/targets`，两个 target 都显示 `UP` 就对了：
 
-![Prometheus targets 两个目标均为 UP](../assets/2026-06-kotlin-openresty-prometheus/1780648322648-12a9ce6f-6aae-4352-a969-30dc65f52926.png)
+<picture><source srcset="../assets/2026-06-kotlin-openresty-prometheus/1780648322648-12a9ce6f-6aae-4352-a969-30dc65f52926.webp" type="image/webp"><img src="../assets/2026-06-kotlin-openresty-prometheus/1780648322648-12a9ce6f-6aae-4352-a969-30dc65f52926.png" alt="Prometheus targets 两个目标均为 UP" loading="lazy" decoding="async"></picture>
 
 如果显示 `DOWN`，点开看 error 那一列，通常是端口没监听或者路径写错。先手动 curl 一下 `http://127.0.0.1:8383/actuator/prometheus` 和 `http://127.0.0.1:9091/metrics`，确认两个端点各自能出数据，再回来查 Prometheus。
 
 这一步能出的数据长这样（JVM 相关指标）：
 
-![actuator 暴露的 JVM 指标原文输出](../assets/2026-06-kotlin-openresty-prometheus/1780646249133-02a647a4-6d05-40b0-929d-791f23851ce9.png)
+<picture><source srcset="../assets/2026-06-kotlin-openresty-prometheus/1780646249133-02a647a4-6d05-40b0-929d-791f23851ce9.webp" type="image/webp"><img src="../assets/2026-06-kotlin-openresty-prometheus/1780646249133-02a647a4-6d05-40b0-929d-791f23851ce9.png" alt="actuator 暴露的 JVM 指标原文输出" loading="lazy" decoding="async"></picture>
 
 网关那边的输出简短得多，正常情况只有：
 
@@ -309,7 +309,7 @@ prometheus.exe --config.file=prometheus.yml
 nginx_metric_errors_total 0
 ```
 
-![OpenResty /metrics 输出，errors 计数为 0](../assets/2026-06-kotlin-openresty-prometheus/1780646278314-57750c2c-9d5b-4e0d-b284-4505bc133713.png)
+<picture><source srcset="../assets/2026-06-kotlin-openresty-prometheus/1780646278314-57750c2c-9d5b-4e0d-b284-4505bc133713.webp" type="image/webp"><img src="../assets/2026-06-kotlin-openresty-prometheus/1780646278314-57750c2c-9d5b-4e0d-b284-4505bc133713.png" alt="OpenResty /metrics 输出，errors 计数为 0" loading="lazy" decoding="async"></picture>
 
 **这个 `errors` 计数器一定要盯**。它是 0 才说明一切正常；非 0 通常是共享字典满了（前面说的标签基数问题）或者 lua 里抛了异常。指标"看起来有数据"但实际已经在丢，就是靠这个发现的。
 
@@ -327,7 +327,7 @@ nginx_metric_errors_total 0
 2. URL 填 `http://127.0.0.1:9090`
 3. 点【Save & test】，出现绿色的成功提示就完事
 
-![Grafana 数据源绑定成功](../assets/2026-06-kotlin-openresty-prometheus/1780648494412-0606f4a9-b32b-4f15-a18b-5cbd71a37c1c.png)
+<picture><source srcset="../assets/2026-06-kotlin-openresty-prometheus/1780648494412-0606f4a9-b32b-4f15-a18b-5cbd71a37c1c.webp" type="image/webp"><img src="../assets/2026-06-kotlin-openresty-prometheus/1780648494412-0606f4a9-b32b-4f15-a18b-5cbd71a37c1c.png" alt="Grafana 数据源绑定成功" loading="lazy" decoding="async"></picture>
 
 如果 Save & test 报错，八成分两种情况：
 
@@ -366,7 +366,7 @@ sum(rate(http_server_requests_seconds_sum[1m])) / sum(rate(http_server_requests_
 
 效果大概这样：
 
-![Grafana 面板：全局服务 QPS](../assets/2026-06-kotlin-openresty-prometheus/1780652114172-04dd323a-98aa-4311-b816-ad7475a7fa44.png)
+<picture><source srcset="../assets/2026-06-kotlin-openresty-prometheus/1780652114172-04dd323a-98aa-4311-b816-ad7475a7fa44.webp" type="image/webp"><img src="../assets/2026-06-kotlin-openresty-prometheus/1780652114172-04dd323a-98aa-4311-b816-ad7475a7fa44.png" alt="Grafana 面板：全局服务 QPS" loading="lazy" decoding="async"></picture>
 
 图里能看到图例带着 `application`、`instance`、`job` 这些标签——这正是第二步配 `metrics.tags.application` 的意义。多实例部署时，靠这个标签就能拆开看每台机器。
 

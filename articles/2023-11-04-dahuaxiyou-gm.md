@@ -6,7 +6,7 @@ tags: [游戏GM, 手游, 逆向]
 
 （注：仅供学习交流，如有侵权，请联系我删除[本次用到的文件均来自互联网，所有相关文件已于24h内删除]）
 
-![图1](../assets/2023-11-dahuaxiyou-gm/daaa70c44226c0ce25f585dfb7c23e9e14395910.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/daaa70c44226c0ce25f585dfb7c23e9e14395910.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/daaa70c44226c0ce25f585dfb7c23e9e14395910.png" alt="图1" loading="lazy" decoding="async"></picture>
 
 这是本次实验版本
 
@@ -14,13 +14,13 @@ tags: [游戏GM, 手游, 逆向]
 
 （ps 这个端网页后台文件缺失，看了看发现有游戏内调用GM，才有了这篇文章）
 
-![图2](../assets/2023-11-dahuaxiyou-gm/4adb9255ada5b97061e610b682b8636764fe50ed.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/4adb9255ada5b97061e610b682b8636764fe50ed.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/4adb9255ada5b97061e610b682b8636764fe50ed.png" alt="图2" loading="lazy" decoding="async"></picture>
 
 ## 1.角色GM等级修改
 
 搭建完毕，建好角色后进入游戏，点头像看自己的角色ID
 
-![图3](../assets/2023-11-dahuaxiyou-gm/d8b8f45be49298994f63da6d6c24792b14395910.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/d8b8f45be49298994f63da6d6c24792b14395910.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/d8b8f45be49298994f63da6d6c24792b14395910.png" alt="图3" loading="lazy" decoding="async"></picture>
 
 登录虚拟机（账号密码 附带的搭建说明里面有）
 
@@ -171,7 +171,7 @@ else if (msg == "退出本次战斗") {
 
 然后重启服务，在世界频道发送指令(原来有几个命令 点开左侧图标 成长 页面上的，如图)
 
-![图4](../assets/2023-11-dahuaxiyou-gm/06921771f82e4c094146fda0ec976e8e14395910.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/06921771f82e4c094146fda0ec976e8e14395910.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/06921771f82e4c094146fda0ec976e8e14395910.png" alt="图4" loading="lazy" decoding="async"></picture>
 
 原来带的命令
 
@@ -192,15 +192,15 @@ addexp 999    
 xy-server\game\core\GMMgr.ts 这个文件中，大概就是接收频道消息然后去调用GM逻辑
 ```
 
-![图5](../assets/2023-11-dahuaxiyou-gm/70eb682d954d78663082967d59c6904f14395910.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/70eb682d954d78663082967d59c6904f14395910.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/70eb682d954d78663082967d59c6904f14395910.png" alt="图5" loading="lazy" decoding="async"></picture>
 
 添加物品
 
-![图6](../assets/2023-11-dahuaxiyou-gm/04cd6b6db1d787adb58161c725e0210e14395910.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/04cd6b6db1d787adb58161c725e0210e14395910.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/04cd6b6db1d787adb58161c725e0210e14395910.png" alt="图6" loading="lazy" decoding="async"></picture>
 
 添加物品 仙玉是90004 其他见附录物品ID
 
-![图7](../assets/2023-11-dahuaxiyou-gm/e3b6968fc945e9179374bb8f517bb6c814395910.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/e3b6968fc945e9179374bb8f517bb6c814395910.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/e3b6968fc945e9179374bb8f517bb6c814395910.png" alt="图7" loading="lazy" decoding="async"></picture>
 
 增加经验
 
@@ -268,7 +268,7 @@ let roleList = TeamMgr.shared.getTeamPlayer(player.teamid);
 
 然后就可以在 队伍频道 使用GM命令了
 
-![图8](../assets/2023-11-dahuaxiyou-gm/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png)
+<picture><source srcset="../assets/2023-11-dahuaxiyou-gm/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.webp" type="image/webp"><img src="../assets/2023-11-dahuaxiyou-gm/0117cbba35e51b0bce5f8c2f6a838e8a087e8ee7.png" alt="图8" loading="lazy" decoding="async"></picture>
 
 ## 4.附录 物品ID（数据库 game_goods 表中）
 

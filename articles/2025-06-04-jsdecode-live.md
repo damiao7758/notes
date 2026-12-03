@@ -10,29 +10,29 @@ tags: [逆向, Android, JS, 直播源]
 
 ## 一、先看 App 里有什么
 
-![用 MT 管理器查看安装包信息](../assets/2025-06-jsdecode-live/1748933061663-e735930b-d57f-4b32-bae1-90852a789b46.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933061663-e735930b-d57f-4b32-bae1-90852a789b46.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933061663-e735930b-d57f-4b32-bae1-90852a789b46.png" alt="用 MT 管理器查看安装包信息" loading="lazy" decoding="async"></picture>
 
 数据目录下的 `databases` 里有 `kdshd.db`：
 
-![databases 目录](../assets/2025-06-jsdecode-live/1748933088428-bbbff2c4-be01-49b5-8d0a-8e6d40824ac3.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933088428-bbbff2c4-be01-49b5-8d0a-8e6d40824ac3.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933088428-bbbff2c4-be01-49b5-8d0a-8e6d40824ac3.png" alt="databases 目录" loading="lazy" decoding="async"></picture>
 
 这是 SQLite 数据库，用 MT 管理器或 DB Browser 打开就能看到频道、源地址等数据：
 
-![kdshd.db 里的频道表](../assets/2025-06-jsdecode-live/1748933208954-3f5c3ac5-1103-4c9c-a0d4-04d1a9b97a59.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933208954-3f5c3ac5-1103-4c9c-a0d4-04d1a9b97a59.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933208954-3f5c3ac5-1103-4c9c-a0d4-04d1a9b97a59.png" alt="kdshd.db 里的频道表" loading="lazy" decoding="async"></picture>
 
 `http` 开头的一般能直接播；重点是以 `&pwd=jsdecode` 结尾的，都是加密过的源。
 
 再看 `files` 目录：
 
-![files 目录下的 js 与 source 列表](../assets/2025-06-jsdecode-live/1748933313136-991bf25d-8944-4b74-9d04-13280624db71.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933313136-991bf25d-8944-4b74-9d04-13280624db71.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933313136-991bf25d-8944-4b74-9d04-13280624db71.png" alt="files 目录下的 js 与 source 列表" loading="lazy" decoding="async"></picture>
 
 `source_list*.txt` 是源列表，`js.zip` 解压后就是上面那几个 js。解压密码在反编译代码里能看到：
 
-![反编译看到解压密码](../assets/2025-06-jsdecode-live/1748997622423-1fde5253-a397-4d0c-b387-a770697dc75b.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748997622423-1fde5253-a397-4d0c-b387-a770697dc75b.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748997622423-1fde5253-a397-4d0c-b387-a770697dc75b.png" alt="反编译看到解压密码" loading="lazy" decoding="async"></picture>
 
 打开 `encrypt_root.js`，内容是纯数字，形如：
 
-![encrypt_root.js 的密文](../assets/2025-06-jsdecode-live/1748933438487-853aed95-00ab-4c26-9565-6c31296541d4.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933438487-853aed95-00ab-4c26-9565-6c31296541d4.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933438487-853aed95-00ab-4c26-9565-6c31296541d4.png" alt="encrypt_root.js 的密文" loading="lazy" decoding="async"></picture>
 
 ```
 917706 18637 12417 21348 19587 19824 13667 13697 16 24081 20098 ...
@@ -44,11 +44,11 @@ tags: [逆向, Android, JS, 直播源]
 
 用 BlackDex 脱壳，得到 `classes.dex` 和 `classes1.dex`，jadx 打开 `classes1.dex`，全局搜索 `decrypt`：
 
-![jadx 搜索 decrypt](../assets/2025-06-jsdecode-live/1748933662328-112e9680-c726-4915-bee8-d692480b68d9.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933662328-112e9680-c726-4915-bee8-d692480b68d9.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933662328-112e9680-c726-4915-bee8-d692480b68d9.png" alt="jadx 搜索 decrypt" loading="lazy" decoding="async"></picture>
 
 命中的关键方法都在 `com.dsdqjx.tvhd.jsbase.JsLayer.Parser` 里，它负责加载并执行 js：
 
-![Parser.getDecryptJs](../assets/2025-06-jsdecode-live/1748933754062-63ec2340-1bc1-48c4-b19a-219ab2927a8b.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933754062-63ec2340-1bc1-48c4-b19a-219ab2927a8b.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933754062-63ec2340-1bc1-48c4-b19a-219ab2927a8b.png" alt="Parser.getDecryptJs" loading="lazy" decoding="async"></picture>
 
 核心一行是：
 
@@ -58,7 +58,7 @@ return nativeEncrypt.decrypt(assetFileToString(...));
 
 再跟进 `NativeEncrypt`：
 
-![NativeEncrypt 声明的方法](../assets/2025-06-jsdecode-live/1748933782768-c9195058-ea0f-44e1-9ffe-a61170b98f7a.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933782768-c9195058-ea0f-44e1-9ffe-a61170b98f7a.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933782768-c9195058-ea0f-44e1-9ffe-a61170b98f7a.png" alt="NativeEncrypt 声明的方法" loading="lazy" decoding="async"></picture>
 
 三个 native 方法：`decrypt`、`encrypt`、`getSalt`，实现都在 `libencrypt.so` 里。
 
@@ -66,11 +66,11 @@ return nativeEncrypt.decrypt(assetFileToString(...));
 
 `alt+t` 搜 `decrypt`，找到 `Java_com_dsdqjx_tvhd_utils_NativeEncrypt_decrypt`：
 
-![IDA 符号列表](../assets/2025-06-jsdecode-live/1748933892947-35b1e2ce-ee75-4d40-aa21-3bba48832aa7.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748933892947-35b1e2ce-ee75-4d40-aa21-3bba48832aa7.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748933892947-35b1e2ce-ee75-4d40-aa21-3bba48832aa7.png" alt="IDA 符号列表" loading="lazy" decoding="async"></picture>
 
 F5 出伪代码，能看出调用了 `get_pubpri_key`、`modular_exponent`、`is_prime`、`base64::decode` 等：
 
-![decrypt 伪代码](../assets/2025-06-jsdecode-live/1748934150489-da54b37d-7837-4f43-86e2-6e70cbfcc1a1.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748934150489-da54b37d-7837-4f43-86e2-6e70cbfcc1a1.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748934150489-da54b37d-7837-4f43-86e2-6e70cbfcc1a1.png" alt="decrypt 伪代码" loading="lazy" decoding="async"></picture>
 
 把它丢给 AI 分析，结论是「小模数 RSA + Base64」：固定模数 `n = 12382`，逐个数字做 `c^d mod n` 还原字节，再整体 Base64 解码。注意输入是**空格分隔的十进制数字串**，输出才是原始 JS 文本。
 
@@ -143,13 +143,13 @@ def decrypt(ciphertext_str):
 
 so 里还有个 `getSalt`，它不是常量，而是运行时用两个数组相减算出来的：
 
-![getSalt 伪代码](../assets/2025-06-jsdecode-live/1748934361140-e69a4dd6-f479-4bef-a563-ff7f65f1738e.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748934361140-e69a4dd6-f479-4bef-a563-ff7f65f1738e.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748934361140-e69a4dd6-f479-4bef-a563-ff7f65f1738e.png" alt="getSalt 伪代码" loading="lazy" decoding="async"></picture>
 
-![getSalt 调用的算法列表](../assets/2025-06-jsdecode-live/1748934574806-afb24f32-9710-4f82-8a48-c5383baee781.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748934574806-afb24f32-9710-4f82-8a48-c5383baee781.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748934574806-afb24f32-9710-4f82-8a48-c5383baee781.png" alt="getSalt 调用的算法列表" loading="lazy" decoding="async"></picture>
 
 伪代码里的关键一行是 `byte_A6A3C[i] - dword_A6A5C[i]`。这两个数组都在 `.rodata` 里，各 32 个元素，双击跳过去就能抄：
 
-![byte_A6A3C 与 dword_A6A5C 的原始数据](../assets/2025-06-jsdecode-live/1748934688541-5f647cca-944c-46a2-84d4-d11cd49f1ad6.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748934688541-5f647cca-944c-46a2-84d4-d11cd49f1ad6.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748934688541-5f647cca-944c-46a2-84d4-d11cd49f1ad6.png" alt="byte_A6A3C 与 dword_A6A5C 的原始数据" loading="lazy" decoding="async"></picture>
 
 补全后跑出来是固定值，正好 32 个字符，符合 AES-256 的 key 长度要求：
 
@@ -194,15 +194,15 @@ Generated Salt: f8e9d9e9f5b6f8fce7427f4e1a2e9aaf
 
 启动时 App 会请求 `get_status2024.php` 拿配置。调用点就在 `StartActivity.initConfig1`，可以看到它把响应体和 `NativeEncrypt.getSalt()` 一起丢给 `AesUtil.decrypt2024`：
 
-![StartActivity.initConfig 里的调用点](../assets/2025-06-jsdecode-live/1748934799075-ce1fe662-3257-4423-a6ba-4ab7c0310c52.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748934799075-ce1fe662-3257-4423-a6ba-4ab7c0310c52.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748934799075-ce1fe662-3257-4423-a6ba-4ab7c0310c52.png" alt="StartActivity.initConfig 里的调用点" loading="lazy" decoding="async"></picture>
 
 返回的是一坨 Base64：
 
-![Fiddler 抓包（已遮挡源站 IP）](../assets/2025-06-jsdecode-live/1748936419197-d005d3d8-ce51-4c14-9e63-8e048a3822c5.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748936419197-d005d3d8-ce51-4c14-9e63-8e048a3822c5.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748936419197-d005d3d8-ce51-4c14-9e63-8e048a3822c5.png" alt="Fiddler 抓包（已遮挡源站 IP）" loading="lazy" decoding="async"></picture>
 
 对应 jadx 里的 `AesUtil.decrypt2024`：
 
-![decrypt2024 实现](../assets/2025-06-jsdecode-live/1748936442294-129ec645-84e9-4f17-a384-96bfd6d148f0.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748936442294-129ec645-84e9-4f17-a384-96bfd6d148f0.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748936442294-129ec645-84e9-4f17-a384-96bfd6d148f0.png" alt="decrypt2024 实现" loading="lazy" decoding="async"></picture>
 
 逻辑很标准：Base64 解码后，**前 16 字节当 IV，剩下的当密文**，`AES/CBC/PKCS5Padding`，key 就是上一步的盐。
 
@@ -258,13 +258,13 @@ if __name__ == '__main__':
 
 跑通后能看到明文配置：`sourceData`（jsUrl / commonUrl / sourceVersion）、`banChannels`、广告位、`servTime` 等。
 
-![解密后的接口 JSON](../assets/2025-06-jsdecode-live/1748936531246-47e97671-211f-4d23-9b8d-6d6aa8fcd917.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748936531246-47e97671-211f-4d23-9b8d-6d6aa8fcd917.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748936531246-47e97671-211f-4d23-9b8d-6d6aa8fcd917.png" alt="解密后的接口 JSON" loading="lazy" decoding="async"></picture>
 
 ## 六、播放地址签名
 
 js 里有 `native_layer.js`，负责给客户端补默认值（默认包名、版本号、IMEI 之类），所以纯本地跑也能凑齐参数：
 
-![native_layer.js 的默认值](../assets/2025-06-jsdecode-live/1748941847260-b450ace4-a8e5-4981-b617-eaa9813800fd.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748941847260-b450ace4-a8e5-4981-b617-eaa9813800fd.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748941847260-b450ace4-a8e5-4981-b617-eaa9813800fd.png" alt="native_layer.js 的默认值" loading="lazy" decoding="async"></picture>
 
 签名规则：`md5(id + app + salt + utk + tmk + version + mac + nwtime + ev)`，然后拼到原 URL 后面，同时把域名换成 `vds` 分发域名。
 
@@ -397,7 +397,7 @@ if __name__ == "__main__":
 
 替换 `host`、包名、版本号后访问，播放器直接出画面：
 
-![签名后的 m3u8 正常播放](../assets/2025-06-jsdecode-live/1748942026806-68ffb2ca-f33c-4ea7-9f3c-3ea8ddcb8b2f.png)
+<picture><source srcset="../assets/2025-06-jsdecode-live/1748942026806-68ffb2ca-f33c-4ea7-9f3c-3ea8ddcb8b2f.webp" type="image/webp"><img src="../assets/2025-06-jsdecode-live/1748942026806-68ffb2ca-f33c-4ea7-9f3c-3ea8ddcb8b2f.png" alt="签名后的 m3u8 正常播放" loading="lazy" decoding="async"></picture>
 
 ## 小结
 
