@@ -769,6 +769,12 @@
       return String(n);
     }
 
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
     var GEO = { CN:'中国', US:'美国', JP:'日本', DE:'德国', SG:'新加坡', GB:'英国',
                 HK:'香港', TW:'台湾', CA:'加拿大', AU:'澳大利亚', FR:'法国',
                 KR:'韩国', IN:'印度', NL:'荷兰', RU:'俄罗斯', BR:'巴西' };
@@ -816,14 +822,14 @@
           var raw = r[nameKey] || '';
           var name = raw ? (nameKey === 'code' ? (GEO[raw] || raw) : raw) : '直接访问';
           return '<li>' +
-            '<span class="tl-name">' + escapeHtml(name) + '</span>' +
+            '<span class="tl-name">' + esc(name) + '</span>' +
             '<span class="tl-bar"><i style="width:' + Math.round((r[numKey] / hi) * 100) + '%"></i></span>' +
             '<span class="tl-num">' + fmt(r[numKey]) + '</span>' +
             '</li>';
         }).join('');
       }
 
-      fill(document.getElementById('trendRefs'), (d.referrers || []).filter(function (r) { return r.visitors > 0; }), 'domain', 'visitors', '还没有外部来源');
+      fill(document.getElementById('trendRefs'), (d.referrers || []).filter(function (r) { return r.views > 0; }), 'domain', 'views', '还没有外部来源');
       fill(document.getElementById('trendGeo'), (d.countries || []).filter(function (r) { return r.visitors > 0; }), 'code', 'visitors', '还没有地区数据');
 
       card.hidden = false;
