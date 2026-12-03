@@ -843,13 +843,16 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         if (footer && d.totals) {
-          footer.hidden = false;
-          var el1 = document.getElementById('statPv');
-          var el2 = document.getElementById('statUv');
-          var el3 = document.getElementById('statToday');
-          if (el1) el1.textContent = fmt(d.totals.pageviews || 0);
-          if (el2) el2.textContent = fmt(d.totals.visitors || 0);
-          if (el3) el3.textContent = fmt((d.today && d.today.pageviews) || 0);
+          var totalPv = d.totals.pageviews || 0;
+          if (totalPv > 0) {
+            footer.hidden = false;
+            var el1 = document.getElementById('statPv');
+            var el2 = document.getElementById('statUv');
+            var el3 = document.getElementById('statToday');
+            if (el1) el1.textContent = fmt(totalPv);
+            if (el2) el2.textContent = fmt(d.totals.visitors || 0);
+            if (el3) el3.textContent = fmt((d.today && d.today.pageviews) || 0);
+          }
         }
 
         // 首页热榜
