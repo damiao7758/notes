@@ -580,25 +580,75 @@
       active = -1;
     }
 
-    function score(item, q) {
-      var s = 0;
+    function parseQuery(q) {
+      var seen = {};
+      return (q || '').toLowerCase().split(/[\s,，、;；]+/).filter(function (t) {
+        if (!t || seen[t]) return false;
+        seen[t] = 1;
+        return true;
+      });
+    }
+
+    function countOcc(hay, needle, cap) {
+      var n = 0, i = 0;
+      while (n < cap) {
+        i = hay.indexOf(needle, i);
+        if (i < 0) break;
+        n++; i += needle.length;
+      }
+      return n;
+    }
+
+    function score(item, terms) {
       var t = item.title.toLowerCase();
       var tags = (item.tags || []).join(' ').toLowerCase();
       var text = (item.text || '').toLowerCase();
-      if (t.indexOf(q) >= 0) s += 100 - Math.min(40, t.indexOf(q));
-      if (t.indexOf(q) === 0) s += 40;
-      if (tags.indexOf(q) >= 0) s += 35;
-      var idx = text.indexOf(q);
-      if (idx >= 0) s += 20 - Math.min(15, Math.floor(idx / 200));
-      return s;
+      var total = 0, hit = 0;
+      for (var k = 0; k < terms.length; k++) {
+        var q = terms[k], s = 0, found = false;
+        var ti = t.indexOf(q);
+        if (ti >= 0) {
+          s += 120;
+          if (ti === 0) s += 60;
+          if (t === q) s += 80;
+          found = true;
+        }
+        if (tags.indexOf(q) >= 0) { s += 45; found = true; }
+        var occ = countOcc(text, q, 20);
+        if (occ > 0) {
+          s += 24 + Math.min(30, occ * 3);
+          var first = text.indexOf(q);
+          s += Math.max(0, 14 - Math.floor(first / 400));
+          found = true;
+        }
+        if (found) { hit++; total += s; }
+      }
+      if (!hit) return 0;
+      return total * (1 + (hit - 1) * 0.55) + hit * 40;
     }
 
-    function snippet(item, q) {
+    function snippet(item, terms) {
       var text = item.text || '';
-      var i = text.toLowerCase().indexOf(q);
-      if (i < 0) return text.slice(0, 96);
-      var start = Math.max(0, i - 30);
-      return (start > 0 ? '…' : '') + text.slice(start, start + 110) + '…';
+      var low = text.toLowerCase();
+      var best = -1;
+      for (var i = 0; i < terms.length; i++) {
+        var p = low.indexOf(terms[i]);
+        if (p >= 0 && (best < 0 || p < best)) best = p;
+      }
+      if (best < 0) return text.slice(0, 96);
+      var start = Math.max(0, best - 36);
+      return (start > 0 ? '…' : '') + text.slice(start, start + 128) + '…';
+    }
+
+    function highlight(str, terms) {
+      var out = esc(str);
+      if (!terms || !terms.length) return out;
+      terms.forEach(function (t) {
+        var safe = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (!safe) return;
+        out = out.replace(new RegExp('(' + safe + ')', 'gi'), '<mark>$1</mark>');
+      });
+      return out;
     }
 
     function esc(str) {
@@ -609,17 +659,19 @@
 
     function render(q) {
       if (!index) { results.innerHTML = '<li class="search-empty">加载中…</li>'; return; }
-      q = (q || '').trim().toLowerCase();
+      var terms = parseQuery(q);
       var list;
-      if (!q) {
+      if (!terms.length) {
         list = index.slice(0, 6).map(function (it) { return { item: it, s: 0 }; });
-        hint.textContent = '最近更新 · 输入关键词搜索全文';
+        hint.textContent = '最近更新 · 支持多关键词，用空格分隔';
       } else {
-        list = index.map(function (it) { return { item: it, s: score(it, q) }; })
+        var all = index.map(function (it) { return { item: it, s: score(it, terms) }; })
           .filter(function (x) { return x.s > 0; })
-          .sort(function (a, b) { return b.s - a.s; })
-          .slice(0, 10);
-        hint.textContent = list.length ? ('找到 ' + list.length + ' 篇 · ↑↓ 选择 · Enter 打开') : '没有匹配的文章';
+          .sort(function (a, b) { return b.s - a.s; });
+        list = all.slice(0, 12);
+        hint.textContent = all.length
+          ? ('找到 ' + all.length + ' 篇 · ↑↓ 选择 · Enter 打开')
+          : '没有匹配的文章';
       }
       active = -1;
       if (!list.length) {
@@ -629,9 +681,9 @@
       results.innerHTML = list.map(function (x, i) {
         var it = x.item;
         return '<li><a href="' + it.url + '" data-i="' + i + '">' +
-          '<span class="sr-title">' + esc(it.title) + '</span>' +
+          '<span class="sr-title">' + highlight(it.title, terms) + '</span>' +
           '<span class="sr-meta">' + it.date + (it.tags && it.tags.length ? ' · ' + esc(it.tags.slice(0, 3).join(' / ')) : '') + '</span>' +
-          (q ? '<span class="sr-snippet">' + esc(snippet(it, q)) + '</span>' : '') +
+          (terms.length ? '<span class="sr-snippet">' + highlight(snippet(it, terms), terms) + '</span>' : '') +
           '</a></li>';
       }).join('');
     }

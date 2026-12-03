@@ -1659,3 +1659,12 @@ html { scroll-padding-top: var(--anchor-pad); }
 @media (max-width: 640px) {
   .archive-tag { display: none; }
 }
+
+/* ---------- 搜索高亮 ---------- */
+.search-results mark {
+  background: var(--accent);
+  color: #fff;
+  padding: 0 .12em;
+  border-radius: 3px;
+  font-weight: 600;
+}
