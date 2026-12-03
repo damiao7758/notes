@@ -44,6 +44,31 @@ title: 首页
   </section>
 </div>
 
+<section class="card trend-card" id="trendCard" hidden>
+  <div class="card-head">
+    <span class="dot-live"></span>
+    <span>访问趋势</span>
+    <span class="spacer"></span>
+    <span class="trend-range">近 30 天</span>
+  </div>
+  <div class="trend-body">
+    <div class="trend-chart">
+      <svg id="trendSvg" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="trend-axis" id="trendAxis"></div>
+    </div>
+    <div class="trend-side">
+      <div class="trend-block">
+        <div class="trend-label">来源</div>
+        <ul class="trend-list" id="trendRefs"></ul>
+      </div>
+      <div class="trend-block">
+        <div class="trend-label">地区</div>
+        <ul class="trend-list" id="trendGeo"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="section-title">区块链</div>
 
 <ul class="post-list">

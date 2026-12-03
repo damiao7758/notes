@@ -242,7 +242,7 @@
         });
       }
 
-      if (!items.length) return;
+      if (items.length < 2) return;
 
       railList.innerHTML = items.map(function (it) {
         return '<li><a class="rail-link" href="#' + it.id + '">' +
@@ -769,6 +769,66 @@
       return String(n);
     }
 
+    var GEO = { CN:'中国', US:'美国', JP:'日本', DE:'德国', SG:'新加坡', GB:'英国',
+                HK:'香港', TW:'台湾', CA:'加拿大', AU:'澳大利亚', FR:'法国',
+                KR:'韩国', IN:'印度', NL:'荷兰', RU:'俄罗斯', BR:'巴西' };
+
+    function renderTrend(d) {
+      var card = document.getElementById('trendCard');
+      if (!card) return;
+      var daily = (d.daily || []).slice(-30);
+      if (!daily.length) return;
+
+      var max = 1;
+      daily.forEach(function (x) { if (x.pageviews > max) max = x.pageviews; });
+      var W = 300, H = 64, n = daily.length;
+      var stepX = n > 1 ? W / (n - 1) : W;
+      var pts = daily.map(function (x, i) {
+        var px = n > 1 ? i * stepX : W / 2;
+        var py = H - 4 - (x.pageviews / max) * (H - 12);
+        return [px, py];
+      });
+
+      var line = pts.map(function (p, i) {
+        return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+      }).join(' ');
+      var area = line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z';
+
+      var last = pts[pts.length - 1];
+      document.getElementById('trendSvg').innerHTML =
+        '<path class="t-area" d="' + area + '"></path>' +
+        '<path class="t-line" d="' + line + '"></path>' +
+        '<circle class="t-dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.4"></circle>';
+
+      var axis = document.getElementById('trendAxis');
+      axis.innerHTML = '<span>' + (daily[0].date || '').slice(5) + '</span>' +
+        '<span>峰值 ' + fmt(max) + '</span>' +
+        '<span>' + (daily[daily.length - 1].date || '').slice(5) + '</span>';
+
+      function fill(el, rows, nameKey, numKey, fallback) {
+        if (!rows || !rows.length) {
+          el.innerHTML = '<li class="trend-empty">' + fallback + '</li>';
+          return;
+        }
+        var top = rows.slice(0, 3);
+        var hi = top[0][numKey] || 1;
+        el.innerHTML = top.map(function (r) {
+          var raw = r[nameKey] || '';
+          var name = raw ? (nameKey === 'code' ? (GEO[raw] || raw) : raw) : '直接访问';
+          return '<li>' +
+            '<span class="tl-name">' + escapeHtml(name) + '</span>' +
+            '<span class="tl-bar"><i style="width:' + Math.round((r[numKey] / hi) * 100) + '%"></i></span>' +
+            '<span class="tl-num">' + fmt(r[numKey]) + '</span>' +
+            '</li>';
+        }).join('');
+      }
+
+      fill(document.getElementById('trendRefs'), (d.referrers || []).filter(function (r) { return r.visitors > 0; }), 'domain', 'visitors', '还没有外部来源');
+      fill(document.getElementById('trendGeo'), (d.countries || []).filter(function (r) { return r.visitors > 0; }), 'code', 'visitors', '还没有地区数据');
+
+      card.hidden = false;
+    }
+
     fetch(API, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
@@ -806,6 +866,9 @@
               '</a></li>';
           }).join('');
         }
+
+        // 首页访问趋势
+        renderTrend(d);
 
         // 文章页阅读数
         var pvEl = document.getElementById('postViews');
