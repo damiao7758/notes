@@ -1,0 +1,34 @@
+---
+layout: default
+title: 归档
+permalink: /archive/
+---
+
+{%- assign article_pages = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
+
+<div class="intro intro-sm">
+  <div class="eyebrow">全部 {{ article_pages.size }} 篇</div>
+  <h1>时间<span class="accent">归档</span></h1>
+  <p>从最早到最近，写过的都在这儿。</p>
+</div>
+
+{%- assign cur_year = "" -%}
+{%- for p in article_pages -%}
+  {%- assign y = p.date | date: "%Y" -%}
+  {%- if y != cur_year -%}
+    {%- if cur_year != "" -%}</ul></div>{%- endif -%}
+    {%- assign cur_year = y -%}
+    {%- assign ycount = article_pages | where_exp: "x", "x.date contains y" -%}
+    <div class="archive-year">
+    <div class="archive-head"><span class="archive-y">{{ y }}</span><span class="archive-n">{{ ycount.size }} 篇</span></div>
+    <ul class="archive-list">
+  {%- endif -%}
+  <li>
+    <a href="{{ p.url | relative_url }}">
+      <time>{{ p.date | date: "%m-%d" }}</time>
+      <span class="archive-title">{{ p.title }}</span>
+      <span class="archive-tag">{{ p.tags[0] }}</span>
+    </a>
+  </li>
+{%- endfor -%}
+{%- if cur_year != "" -%}</ul></div>{%- endif -%}

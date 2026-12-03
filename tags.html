@@ -1,0 +1,52 @@
+---
+layout: default
+title: 标签
+permalink: /tags/
+---
+
+{%- assign article_pages = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
+
+<div class="intro intro-sm">
+  <div class="eyebrow">按标签浏览</div>
+  <h1>标签<span class="accent">云</span></h1>
+  <p>同一个主题的东西都串在这儿，点一个看看。</p>
+</div>
+
+{%- comment -%} 收集所有标签并计数 {%- endcomment -%}
+{%- assign all_tags = "" | split: "" -%}
+{%- for p in article_pages -%}
+  {%- assign all_tags = all_tags | concat: p.tags -%}
+{%- endfor -%}
+{%- assign uniq_tags = all_tags | uniq | sort -%}
+
+<div class="tag-cloud">
+  {%- for t in uniq_tags -%}
+    {%- assign cnt = 0 -%}
+    {%- for p in article_pages -%}
+      {%- if p.tags contains t -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign lvl = 1 -%}
+    {%- if cnt >= 5 -%}{%- assign lvl = 3 -%}{%- elsif cnt >= 3 -%}{%- assign lvl = 2 -%}{%- endif -%}
+    <a class="cloud-tag lv{{ lvl }}" href="#{{ t | slugify }}">
+      {{ t }}<span class="cnt">{{ cnt }}</span>
+    </a>
+  {%- endfor -%}
+</div>
+
+{%- for t in uniq_tags -%}
+  {%- assign items = article_pages | where_exp: "p", "p.tags contains t" | sort: "date" | reverse -%}
+  <div class="tag-group" id="{{ t | slugify }}">
+    <div class="section-title">{{ t }}<span class="section-count">{{ items.size }}</span></div>
+    <ul class="post-list">
+      {%- for p in items -%}
+      <li>
+        <a href="{{ p.url | relative_url }}">
+          <span class="meta"><time>{{ p.date | date: "%Y-%m-%d" }}</time></span>
+          <span class="body"><span class="title">{{ p.title }}</span></span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endfor -%}

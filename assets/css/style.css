@@ -1557,3 +1557,105 @@ html { scroll-padding-top: var(--anchor-pad); }
   margin: 1.6rem auto;
 }
 .post-body picture img { margin: 0 auto; }
+
+/* ---------- 标签云 / 归档 ---------- */
+.intro-sm h1 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+.intro-sm { padding-bottom: 1.2rem; }
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.8rem 0 2.6rem;
+}
+.cloud-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .38rem;
+  padding: .34rem .78rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+  font-size: .82rem;
+  text-decoration: none;
+  transition: all .18s ease;
+}
+.cloud-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg);
+  transform: translateY(-1px);
+}
+.cloud-tag .cnt {
+  font-size: .68rem;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+}
+.cloud-tag:hover .cnt { color: var(--accent); }
+.cloud-tag.lv2 { font-size: .92rem; padding: .4rem .9rem; }
+.cloud-tag.lv3 {
+  font-size: 1.04rem;
+  padding: .46rem 1.05rem;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tag-group { margin-top: 2.2rem; scroll-margin-top: 90px; }
+.section-count {
+  margin-left: .5rem;
+  font-size: .72rem;
+  color: var(--fg-mute);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.archive-year { margin-top: 2rem; }
+.archive-head {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: .8rem;
+}
+.archive-y {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.archive-n { font-size: .76rem; color: var(--fg-mute); }
+
+.archive-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.archive-list a {
+  display: flex;
+  align-items: baseline;
+  gap: .85rem;
+  padding: .5rem .6rem;
+  border-radius: 7px;
+  text-decoration: none;
+  color: inherit;
+  transition: background .16s ease;
+}
+.archive-list a:hover { background: var(--bg-soft); }
+.archive-list time {
+  font-size: .76rem;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  width: 3.2rem;
+}
+.archive-title { flex: 1; min-width: 0; font-size: .93rem; }
+.archive-list a:hover .archive-title { color: var(--accent); }
+.archive-tag {
+  font-size: .68rem;
+  color: var(--fg-mute);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: .02rem .42rem;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .archive-tag { display: none; }
+}
