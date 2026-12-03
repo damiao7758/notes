@@ -6,29 +6,47 @@ permalink: /archive/
 
 {%- assign article_pages = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
 
+{%- comment -%} 先收集出现过的年份（倒序） {%- endcomment -%}
+{%- assign years = "" | split: "" -%}
+{%- for p in article_pages -%}
+  {%- assign y = p.date | date: "%Y" -%}
+  {%- unless years contains y -%}
+    {%- assign one = y | split: "," -%}
+    {%- assign years = years | concat: one -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign years = years | sort | reverse -%}
+
 <div class="intro intro-sm">
   <div class="eyebrow">全部 {{ article_pages.size }} 篇</div>
   <h1>时间<span class="accent">归档</span></h1>
   <p>从最早到最近，写过的都在这儿。</p>
 </div>
 
-{%- assign cur_year = "" -%}
-{%- for p in article_pages -%}
-  {%- assign y = p.date | date: "%Y" -%}
-  {%- if y != cur_year -%}
-    {%- if cur_year != "" -%}</ul></div>{%- endif -%}
-    {%- assign cur_year = y -%}
-    {%- assign ycount = article_pages | where_exp: "x", "x.date contains y" -%}
-    <div class="archive-year">
-    <div class="archive-head"><span class="archive-y">{{ y }}</span><span class="archive-n">{{ ycount.size }} 篇</span></div>
+{%- for y in years -%}
+  {%- assign cnt = 0 -%}
+  {%- for p in article_pages -%}
+    {%- assign py = p.date | date: "%Y" -%}
+    {%- if py == y -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  <div class="archive-year">
+    <div class="archive-head">
+      <span class="archive-y">{{ y }}</span>
+      <span class="archive-n">{{ cnt }} 篇</span>
+    </div>
     <ul class="archive-list">
-  {%- endif -%}
-  <li>
-    <a href="{{ p.url | relative_url }}">
-      <time>{{ p.date | date: "%m-%d" }}</time>
-      <span class="archive-title">{{ p.title }}</span>
-      <span class="archive-tag">{{ p.tags[0] }}</span>
-    </a>
-  </li>
+      {%- for p in article_pages -%}
+        {%- assign py = p.date | date: "%Y" -%}
+        {%- if py == y -%}
+        <li>
+          <a href="{{ p.url | relative_url }}">
+            <time>{{ p.date | date: "%m-%d" }}</time>
+            <span class="archive-title">{{ p.title }}</span>
+            <span class="archive-tag">{{ p.tags[0] }}</span>
+          </a>
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
 {%- endfor -%}
-{%- if cur_year != "" -%}</ul></div>{%- endif -%}
