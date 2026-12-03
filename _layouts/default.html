@@ -562,7 +562,12 @@
       loading = true;
       return fetch('{{ "/search.json" | relative_url }}')
         .then(function (r) { return r.json(); })
-        .then(function (data) { index = data; loading = false; return data; })
+        .then(function (data) {
+          index = data;
+          loading = false;
+          if (!modal.hidden) render(input.value);
+          return data;
+        })
         .catch(function () { loading = false; index = []; return index; });
     }
 
