@@ -700,7 +700,7 @@
           arr.sort(function (a, b) { return b.views - a.views; });
           arr = arr.slice(0, 6);
           if (!arr.length) {
-            hot.closest('.hot-card').hidden = true;
+            hot.innerHTML = '<li class="ai-loading">还没有阅读数据 —— 等第一位读者来访 🙂</li>';
             return;
           }
           hot.innerHTML = arr.map(function (p, i) {
