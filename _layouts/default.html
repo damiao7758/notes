@@ -36,6 +36,40 @@
   <link rel="preconnect" href="https://junanfou.com" crossorigin>
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 
+  {%- comment -%} 结构化数据 {%- endcomment -%}
+  {%- if page.layout == 'post' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+    "author": { "@type": "Person", "name": {{ site.author | default: "大王" | jsonify }},
+                "url": {{ site.github | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
+    "image": {{ page.url | replace: '/articles/', '/assets/og/' | replace: '.html', '.png' | absolute_url | jsonify }},
+    "description": {{ page.description | default: site.description | jsonify }},
+    "inLanguage": "zh-CN",
+    "keywords": {{ page.tags | join: ", " | jsonify }}
+  }
+  </script>
+  {%- else -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Person", "name": {{ site.author | default: "大王" | jsonify }},
+                "url": {{ site.github | jsonify }} }
+  }
+  </script>
+  {%- endif -%}
+
   <script>
     (function () {
       try {

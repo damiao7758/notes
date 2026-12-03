@@ -1,0 +1,45 @@
+---
+layout: default
+title: 页面不存在
+permalink: /404.html
+---
+
+<div class="nf">
+  <div class="nf-code">404</div>
+  <h1>这页跑丢了</h1>
+  <p>可能是链接过期，也可能是那篇文章我还没写。要不搜一下？</p>
+
+  <button class="nf-search" id="nfSearch" type="button">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    搜索站内文章
+  </button>
+
+  {%- assign article_pages = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
+  <div class="nf-recent">
+    <div class="section-title">最近写的</div>
+    <ul class="post-list">
+      {%- for p in article_pages limit: 5 -%}
+      <li>
+        <a href="{{ p.url | relative_url }}">
+          <span class="meta"><time>{{ p.date | date: "%Y-%m-%d" }}</time></span>
+          <span class="body"><span class="title">{{ p.title }}</span></span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <div class="nf-links">
+    <a href="{{ '/' | relative_url }}">回首页</a>
+    <a href="{{ '/archive/' | relative_url }}">全部文章</a>
+    <a href="{{ '/tags/' | relative_url }}">按标签逛</a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('nfSearch').addEventListener('click', function () {
+    var btn = document.getElementById('searchBtn');
+    if (btn) btn.click();
+  });
+</script>
