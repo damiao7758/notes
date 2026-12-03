@@ -8,10 +8,40 @@ title: 首页
   <h1>闲散<span class="accent">文章</span></h1>
   <p>平时随手写的东西都放这儿 —— 游戏折腾、工具脚本、踩坑记录，想到啥写啥。</p>
   <div class="intro-stats">
-    <div><b>18</b><span>篇文章</span></div>
+    {%- assign article_pages = site.pages | where: "layout", "post" -%}
+    <div><b>{{ article_pages.size }}</b><span>篇文章</span></div>
     <div><b>7</b><span>个分类</span></div>
     <div><b>2022</b><span>最早一篇</span></div>
   </div>
+  <div class="live-stats" id="liveStats" hidden>
+    <span class="dot-live"></span>
+    <span>累计 <b id="livePv">–</b> 次阅读 · <b id="liveUv">–</b> 位访客</span>
+  </div>
+</div>
+
+<div class="cards-row">
+  <section class="card hot-card">
+    <div class="card-head">
+      <span class="dot-live"></span>
+      <span>热门文章</span>
+      <span class="spacer"></span>
+      <a href="{{ '/' | relative_url }}">数据来自自建统计</a>
+    </div>
+    <ul class="hot-list" id="hotList">
+      <li class="ai-loading">加载中…</li>
+    </ul>
+  </section>
+
+  <section class="card ai-card">
+    <div class="card-head">
+      <span>AI 每日新闻</span>
+      <span class="spacer"></span>
+      <a href="{{ '/ai-news.html' | relative_url }}">全部 →</a>
+    </div>
+    <ul class="ai-list" id="aiNews">
+      <li class="ai-loading">加载中…</li>
+    </ul>
+  </section>
 </div>
 
 <div class="section-title">区块链</div>
@@ -228,3 +258,19 @@ title: 首页
     </a>
   </li>
 </ul>
+
+<script>
+(function () {
+  fetch('https://junanfou.com/stats-data.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var box = document.getElementById('liveStats');
+      if (!box || !d.totals) return;
+      var fmt = function (n) { return n >= 10000 ? (n / 10000).toFixed(1) + '万' : n; };
+      document.getElementById('livePv').textContent = fmt(d.totals.pageviews || 0);
+      document.getElementById('liveUv').textContent = fmt(d.totals.visitors || 0);
+      box.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>

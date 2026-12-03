@@ -6,6 +6,8 @@ layout: default
     <h1>{{ page.title }}</h1>
     <div class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+      <span class="dot">·</span>
+      <span class="post-views" id="postViews" hidden>– 次阅读</span>
       {% if page.tags.size > 0 %}
       <span class="dot">·</span>
       <span class="tags">
@@ -19,7 +21,100 @@ layout: default
     {{ content }}
   </div>
 
+  {%- comment -%} 相关文章：按标签重合度排序 {%- endcomment -%}
+  {%- assign article_pages = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
+  {%- assign scored = "" | split: "" -%}
+  {%- for p in article_pages -%}
+    {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+    {%- assign overlap = 0 -%}
+    {%- for t in page.tags -%}
+      {%- if p.tags contains t -%}{%- assign overlap = overlap | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if overlap > 0 -%}
+      {%- assign scored = scored | push: p -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if scored.size > 0 -%}
+  <section class="related">
+    <h2>相关文章</h2>
+    <ul>
+      {%- assign shown = 0 -%}
+      {%- for p in scored -%}
+        {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li>
+          <a href="{{ p.url | relative_url }}">
+            <time>{{ p.date | date: '%Y-%m-%d' }}</time>
+            <span class="r-title">{{ p.title }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+
+  <section class="comments">
+    <h2>评论 · 讨论</h2>
+    <div class="giscus-wrap" id="giscusWrap">
+      <p class="ai-loading" id="giscusFallback">
+        评论由 GitHub Discussions 承载 ·
+        <a href="https://github.com/damiao7758/notes/discussions" target="_blank" rel="noopener">去讨论区留言 →</a>
+      </p>
+    </div>
+  </section>
+
   <nav class="post-nav">
     <a href="{{ '/' | relative_url }}">← 返回文章列表</a>
   </nav>
 </article>
+
+<script src="https://giscus.app/client.js"
+        data-repo="damiao7758/notes"
+        data-repo-id="R_kgDOWCd1jg"
+        data-category="General"
+        data-category-id="DIC_kwDOWCd1js4DMjkq"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async
+        onerror="document.getElementById('giscusFallback').textContent='评论区暂不可用，可直接前往 GitHub Discussions 留言'"></script>
+<script>
+  // giscus 加载成功则隐藏兜底文案
+  (function () {
+    var wrap = document.getElementById('giscusWrap');
+    if (!wrap) return;
+    var ob = new MutationObserver(function () {
+      if (wrap.querySelector('iframe.giscus-frame')) {
+        var fb = document.getElementById('giscusFallback');
+        if (fb) fb.style.display = 'none';
+        ob.disconnect();
+      }
+    });
+    ob.observe(wrap, { childList: true, subtree: true });
+    setTimeout(function () { ob.disconnect(); }, 8000);
+  })();
+
+  // 主题切换时同步 giscus
+  (function () {
+    var themeBtn = document.querySelector('.theme-toggle');
+    if (!themeBtn) return;
+    themeBtn.addEventListener('click', function () {
+      setTimeout(function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var frame = document.querySelector('iframe.giscus-frame');
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage({
+            giscus: { setConfig: { theme: dark ? 'dark' : 'light' } }
+          }, 'https://giscus.app');
+        }
+      }, 60);
+    });
+  })();
+</script>

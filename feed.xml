@@ -1,0 +1,26 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ site.title }}</title>
+    <link>{{ '/' | absolute_url }}</link>
+    <description>{{ site.description }}</description>
+    <language>zh-CN</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
+    {%- assign article_pages = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
+    {%- for p in article_pages limit: 20 %}
+    <item>
+      <title>{{ p.title | xml_escape }}</title>
+      <link>{{ p.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ p.url | absolute_url }}</guid>
+      <pubDate>{{ p.date | date_to_rfc822 }}</pubDate>
+      {%- for t in p.tags %}<category>{{ t | xml_escape }}</category>{% endfor %}
+      <description>{{ p.content | strip_html | normalize_whitespace | truncate: 200 | xml_escape }}</description>
+      <content:encoded><![CDATA[{{ p.content }}]]></content:encoded>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

@@ -1,0 +1,59 @@
+---
+layout: default
+title: AI 每日新闻
+description: AIHOT 每日 AI 行业日报 · 每天 08:00 更新
+---
+<div class="news-page">
+  <div class="intro">
+    <div class="eyebrow">每天 08:00 更新</div>
+    <h1>AI <span class="accent">每日新闻</span></h1>
+    <p>AI 圈子每天发生的事太多了，这里放一份精选日报 —— 模型发布、产品更新、行业动态，扫一眼就知道今天发生了啥。</p>
+    <div class="intro-stats">
+      <div><b>30</b><span>期存档</span></div>
+      <div><b>1</b><span>天更新一次</span></div>
+      <div><b>AIHOT</b><span>数据来源</span></div>
+    </div>
+  </div>
+
+  <ul class="news-list" id="newsList">
+    <li class="ai-loading">加载中…</li>
+  </ul>
+
+  <p class="news-source">
+    📌 数据来源：<a href="https://aihot.news/daily" target="_blank" rel="noopener">AIHOT 日报 (aihot.news)</a>
+    · 由本站服务端每小时抓取并归档，不经过第三方追踪
+  </p>
+</div>
+
+<script>
+(function () {
+  var list = document.getElementById('newsList');
+  if (!list) return;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  fetch('https://junanfou.com/aihot.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      var items = d.items || [];
+      if (!items.length) {
+        list.innerHTML = '<li class="ai-loading">暂无数据，请稍后再试</li>';
+        return;
+      }
+      list.innerHTML = items.map(function (it) {
+        return '<li class="news-card">' +
+          '<div class="n-date">' + esc(it.date || '') + ' · 第 ' + (it.date || '').replace(/-/g, '') + ' 期</div>' +
+          '<a class="n-title" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' +
+          '<p class="n-summary">' + esc(it.summary || '') + '</p>' +
+          '</li>';
+      }).join('');
+    })
+    .catch(function () {
+      list.innerHTML = '<li class="ai-loading">日报加载失败，稍后再试 · <a href="https://aihot.news/daily" target="_blank" rel="noopener">直接访问 AIHOT</a></li>';
+    });
+})();
+</script>
