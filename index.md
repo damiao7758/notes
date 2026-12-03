@@ -291,8 +291,10 @@ title: 首页
     .then(function (d) {
       var box = document.getElementById('liveStats');
       if (!box || !d.totals) return;
+      var pv = d.totals.pageviews || 0;
+      if (pv <= 0) return;
       var fmt = function (n) { return n >= 10000 ? (n / 10000).toFixed(1) + '万' : n; };
-      document.getElementById('livePv').textContent = fmt(d.totals.pageviews || 0);
+      document.getElementById('livePv').textContent = fmt(pv);
       document.getElementById('liveUv').textContent = fmt(d.totals.visitors || 0);
       box.hidden = false;
     })
