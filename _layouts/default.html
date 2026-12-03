@@ -775,7 +775,7 @@
       });
     }
 
-    var GEO = { CN:'中国', US:'美国', JP:'日本', DE:'德国', SG:'新加坡', GB:'英国',
+    var GEO = { '??':'未知', CN:'中国', US:'美国', JP:'日本', DE:'德国', SG:'新加坡', GB:'英国',
                 HK:'香港', TW:'台湾', CA:'加拿大', AU:'澳大利亚', FR:'法国',
                 KR:'韩国', IN:'印度', NL:'荷兰', RU:'俄罗斯', BR:'巴西' };
 
@@ -807,9 +807,11 @@
         '<circle class="t-dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.4"></circle>';
 
       var axis = document.getElementById('trendAxis');
-      axis.innerHTML = '<span>' + (daily[0].date || '').slice(5) + '</span>' +
-        '<span>峰值 ' + fmt(max) + '</span>' +
-        '<span>' + (daily[daily.length - 1].date || '').slice(5) + '</span>';
+      var d0 = (daily[0].date || '').slice(5);
+      var d1 = (daily[daily.length - 1].date || '').slice(5);
+      axis.innerHTML = n === 1
+        ? '<span>' + d0 + '</span><span>峰值 ' + fmt(max) + '</span>'
+        : '<span>' + d0 + '</span><span>峰值 ' + fmt(max) + '</span><span>' + d1 + '</span>';
 
       function fill(el, rows, nameKey, numKey, fallback) {
         if (!rows || !rows.length) {
@@ -820,7 +822,9 @@
         var hi = top[0][numKey] || 1;
         el.innerHTML = top.map(function (r) {
           var raw = r[nameKey] || '';
-          var name = raw ? (nameKey === 'code' ? (GEO[raw] || raw) : raw) : '直接访问';
+          var name;
+          if (nameKey === 'code') name = GEO[raw] || raw || '未知';
+          else name = raw || '直接访问';
           return '<li>' +
             '<span class="tl-name">' + esc(name) + '</span>' +
             '<span class="tl-bar"><i style="width:' + Math.round((r[numKey] / hi) * 100) + '%"></i></span>' +
