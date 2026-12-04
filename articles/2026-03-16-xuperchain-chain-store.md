@@ -2,6 +2,8 @@
 title: 百度超级链（XuperChain）上链与查询实践
 date: 2026-03-16
 tags: [区块链, Kotlin, Spring Boot, XuperChain]
+category: 区块链
+description: "积分流水写入百度超级链再查回来：一个精简 C++ 合约，加 Spring Boot 侧调用封装。"
 ---
 
 记录一次把「积分流水」写入百度超级链并查询回来的实践：一个精简的 C++ 合约 + Spring Boot 侧的调用封装。代码经过裁剪脱敏，只保留和上链、查询直接相关的部分。
