@@ -2,6 +2,8 @@
 title: 【百宝岁月西游】手游 开启内置GM方法
 date: 2023-04-24
 tags: [游戏GM, 手游, 逆向]
+category: 游戏 GM
+description: "百宝岁月西游客户端里打开内置 GM 的完整步骤，Lua 侧改动配上验证方式。"
 ---
 
 <picture><source srcset="../assets/2023-04-baibaosuiyue-xiyou-gm/169a25c4981e458aaed6f9b02e9a88ecf2658992.webp" type="image/webp"><img src="../assets/2023-04-baibaosuiyue-xiyou-gm/169a25c4981e458aaed6f9b02e9a88ecf2658992.jpg" alt="图1" loading="lazy" decoding="async"></picture>
