@@ -1857,3 +1857,106 @@ html { scroll-padding-top: var(--anchor-pad); }
   border-radius: 2px;
 }
 .trend-empty { font-size: .76rem; color: var(--fg-mute); }
+
+/* ---------- 首页：文章摘要 ---------- */
+.post-list .desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: .3rem;
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--fg-mute);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 首页：搜索提示 ---------- */
+.search-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .8rem;
+  padding: .3rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  font-family: var(--sans);
+  font-size: .72rem;
+  color: var(--fg-mute);
+  cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.search-tip:hover { border-color: var(--line-strong); color: var(--fg-soft); }
+.search-tip svg { flex: none; opacity: .7; }
+.search-tip kbd {
+  display: inline-block;
+  min-width: 1.1rem;
+  margin: 0 .05rem;
+  padding: .02rem .28rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-soft);
+  font-family: var(--mono);
+  font-size: .66rem;
+  text-align: center;
+  color: var(--fg-soft);
+}
+
+/* ---------- 首页：本周热读（数据少时代替折线图） ---------- */
+.week-top {
+  list-style: none;
+  margin: .2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.week-top[hidden] { display: none !important; }
+.week-top li { min-width: 0; }
+.week-top a {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  min-width: 0;
+  padding: .45rem .35rem;
+  border-radius: 7px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color .16s;
+}
+.week-top a:hover { background: var(--bg-soft); }
+.wt-rank {
+  flex: none;
+  width: 1.1rem;
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--fg-mute);
+  text-align: center;
+}
+.week-top li:nth-child(1) .wt-rank { color: var(--accent); font-weight: 700; }
+.wt-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: .84rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.wt-num {
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: .67rem;
+  color: var(--fg-mute);
+}
+
+/* [hidden] 在 display:grid/flex 元素上会被作者样式覆盖，这里统一兜底 */
+.hot-list[hidden],
+.ai-list[hidden],
+.trend-body[hidden],
+.trend-card[hidden] { display: none !important; }
