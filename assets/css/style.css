@@ -1320,6 +1320,18 @@ html { scroll-padding-top: var(--anchor-pad); }
   text-transform: uppercase;
   color: var(--fg-mute);
 }
+.comment-hint {
+  margin: 0;
+  font-size: .86rem;
+  line-height: 1.7;
+  color: var(--fg-mute);
+}
+.comment-hint a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.comment-hint a:hover { border-bottom-color: var(--accent); }
 
 /* ---------- 首页：热榜 & AI 日报卡片 ---------- */
 .cards-row {
