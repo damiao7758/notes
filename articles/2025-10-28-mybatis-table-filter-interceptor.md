@@ -2,6 +2,8 @@
 title: 自定义 MyBatis 拦截器：自动给指定表拼过滤条件
 date: 2025-10-28
 tags: [Kotlin, MyBatis, 拦截器, SQL]
+category: 后端开发
+description: "几十个 Mapper 加动态 SQL 改不完，用一个 MyBatis 拦截器统一拼数据归属条件。"
 ---
 
 场景：库里有几张表要看「数据归属」，只允许查 `is_collection = 1` 的行。但老代码里查询散落在几十个 Mapper、还有动态拼的 SQL，一个个改既改不完也改不干净。
