@@ -778,10 +778,50 @@
                 HK:'香港', TW:'台湾', CA:'加拿大', AU:'澳大利亚', FR:'法国',
                 KR:'韩国', IN:'印度', NL:'荷兰', RU:'俄罗斯', BR:'巴西' };
 
+    /* 数据太少时的降级：本周热读 Top5（来自 postsWeek），没足够数据返回 false */
+    function renderWeekTop(d) {
+      var el = document.getElementById('weekTop');
+      if (!el) return false;
+      var week = {};
+      (d.postsWeek || []).forEach(function (p) { week[p.path] = p.views; });
+      var arr = (d.posts || []).map(function (p) {
+        return { path: p.path, title: p.title, week: week[p.path] || 0 };
+      }).filter(function (p) { return p.week > 0; });
+      arr.sort(function (a, b) { return b.week - a.week; });
+      arr = arr.slice(0, 5);
+      var sum = arr.reduce(function (s, p) { return s + p.week; }, 0);
+      /* 条目太少或总量太低都不值得占一块版面 */
+      if (arr.length < 3 || sum < 10) { el.hidden = true; return false; }
+      el.innerHTML = arr.map(function (p, i) {
+        var name = (p.title || '').replace(/\s*[·|]\s*闲散文章\s*$/, '');
+        return '<li><a href="' + p.path + '">' +
+          '<span class="wt-rank">' + (i + 1) + '</span>' +
+          '<span class="wt-title">' + esc(name) + '</span>' +
+          '<span class="wt-num">' + fmt(p.week) + '</span>' +
+          '</a></li>';
+      }).join('');
+      el.hidden = false;
+      return true;
+    }
+
     function renderTrend(d) {
       var card = document.getElementById('trendCard');
       if (!card) return;
       var daily = (d.daily || []).slice(-30);
+      var activeDays = daily.filter(function (x) { return (x.pageviews || 0) > 0; }).length;
+
+      /* 只有一两天有数据，折线没有意义：改成「本周热读」；若本周数据太寡淡，干脆不占位 */
+      if (activeDays < 3) {
+        var body = document.getElementById('trendBody');
+        if (body) body.hidden = true;
+        var ht = document.getElementById('trendHeadText');
+        if (ht) ht.textContent = '本周热读';
+        var rg = document.getElementById('trendRange');
+        if (rg) rg.textContent = 'Top 5';
+        if (!renderWeekTop(d)) { card.hidden = true; return; }
+        card.hidden = false;
+        return;
+      }
       if (!daily.length) return;
 
       var max = 1;
@@ -851,24 +891,42 @@
           if (el3) el3.textContent = fmt((d.today && d.today.pageviews) || 0);
         }
 
-        // 首页热榜
+        // 首页热榜：数据够看才显示，否则退回「最近更新」（服务端已渲染好）
         var hot = document.getElementById('hotList');
+        var recent = document.getElementById('recentList');
+        var arr = null;
         if (hot) {
           var week = {};
           (d.postsWeek || []).forEach(function (p) { week[p.path] = p.views; });
-          var arr = (d.posts || []).map(function (p) {
+          arr = (d.posts || []).map(function (p) {
             return { path: p.path, title: p.title, views: p.views, week: week[p.path] || 0 };
           }).filter(function (p) { return p.views > 0; });
           arr.sort(function (a, b) { return b.views - a.views; });
+          var total = arr.reduce(function (s, p) { return s + p.views; }, 0);
           arr = arr.slice(0, 6);
-          if (!arr.length) {
-            hot.innerHTML = '<li class="ai-loading">还没有阅读数据 —— 等第一位读者来访 🙂</li>';
-            return;
+
+          // 阅读量太少，「热门」没有说服力
+          if (arr.length < 3 || total < 12) {
+            arr = null;
           }
+        }
+        if (hot && !arr) {
+          hot.hidden = true;
+          if (recent) recent.hidden = false;
+          var hh = document.getElementById('hotHeadText');
+          if (hh) hh.textContent = '最近更新';
+          var dot = document.getElementById('hotDot');
+          if (dot) dot.hidden = true;
+        } else if (hot && arr) {
+          if (recent) recent.hidden = true;
+          hot.hidden = false;
+          var hh2 = document.getElementById('hotHeadText');
+          if (hh2) hh2.textContent = '热门文章';
+          var dot2 = document.getElementById('hotDot');
+          if (dot2) dot2.hidden = false;
           hot.innerHTML = arr.map(function (p, i) {
             var name = (p.title || decodeURIComponent(p.path.split('/').pop() || ''))
-              .replace(/\s*[·|]\s*闲散文章\s*$/, '')
-              .replace(/\s*[-—|].*$/, '');
+              .replace(/\s*[·|]\s*闲散文章\s*$/, '');
             return '<li><a href="' + p.path + '">' +
               '<span class="hot-rank">' + (i + 1) + '</span>' +
               '<span class="hot-title">' + name + '</span>' +
