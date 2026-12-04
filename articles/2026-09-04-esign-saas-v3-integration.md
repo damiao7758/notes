@@ -2,6 +2,8 @@
 title: e签宝 SaaS V3 API 接入：Kotlin 项目对接流程模板签署
 date: 2026-09-04
 tags: [Kotlin, e签宝, 电子签, Spring Boot]
+category: 后端开发
+description: "官方只给了 Java demo，Kotlin 项目接 e签宝 V3 从建模板到收回调的完整链路。"
 ---
 
 项目要接电子签，选的是 e签宝 SaaS V3 版。官方给了个 Java demo，但我们是 Kotlin 项目，直接拷进来会有一堆编译设置要调。
