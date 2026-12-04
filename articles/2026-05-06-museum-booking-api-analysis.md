@@ -2,6 +2,8 @@
 title: HB博物院预约：小程序接口 nonce 签名与验证码识别
 date: 2026-05-06
 tags: [Python, 逆向分析, AES, 验证码识别, ddddocr]
+category: 逆向分析
+description: "nonce 加密规则、动态下发的 secretKey、滑块与点选两类验证码，以及多购票人下单链路。"
 ---
 
 记录一次场馆预约小程序的接口调用实现：nonce 加密规则、secretKey 动态下发、滑块与点选两类验证码的处理，以及多购票人下单链路。
