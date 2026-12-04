@@ -19,14 +19,17 @@ title: 首页
     <div><b>{{ oldest.date | date: "%Y" }}</b><span>最早一篇</span></div>
     <div><b>{{ newest.date | date: "%m-%d" }}</b><span>最近更新</span></div>
   </div>
-  <div class="live-stats" id="liveStats" hidden>
-    <span class="dot-live"></span>
-    <span>今日 <b id="livePv">–</b> 次阅读 · 累计 <b id="liveUv">–</b> 位访客</span>
+  <div class="intro-meta">
+    <div class="live-stats" id="liveStats" hidden>
+      <span class="dot-live"></span>
+      <span>今日 <b id="livePv">–</b> 次阅读 · 累计 <b id="liveUv">–</b> 位访客</span>
+    </div>
+    <button class="search-tip" id="searchTip" type="button">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span class="tip-long">按 <kbd>Ctrl</kbd><kbd>K</kbd> 搜文章</span>
+      <span class="tip-short">搜索文章</span>
+    </button>
   </div>
-  <button class="search-tip" id="searchTip" type="button">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <span>按 <kbd>Ctrl</kbd><kbd>K</kbd> 搜文章</span>
-  </button>
 </div>
 
 <div class="cards-row">
