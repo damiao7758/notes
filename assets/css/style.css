@@ -2026,46 +2026,6 @@ html { scroll-padding-top: var(--anchor-pad); }
   font-size: .62rem;
   color: var(--fg-mute);
 }
-.rr-about {
-  padding: .85rem .9rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-elev);
-}
-.rr-about-name {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  margin-bottom: .4rem;
-  font-size: .86rem;
-  font-weight: 640;
-  color: var(--fg);
-}
-.rr-about-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
-}
-.rr-about p {
-  margin: 0 0 .7rem;
-  font-size: .74rem;
-  line-height: 1.65;
-  color: var(--fg-mute);
-}
-.rr-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-}
-.rr-links a {
-  padding: .16rem .48rem;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font-size: .68rem;
-  color: var(--fg-soft);
-  text-decoration: none;
-  transition: border-color .18s var(--ease), color .18s var(--ease);
-}
-.rr-links a:hover { border-color: var(--line-strong); color: var(--accent); }
 .rr-random {
   display: block;
   width: 100%;
