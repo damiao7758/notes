@@ -25,7 +25,6 @@ title: 首页
       <span class="dot-live"></span>
       <span>热门文章</span>
       <span class="spacer"></span>
-      <a href="{{ '/' | relative_url }}">数据来自自建统计</a>
     </div>
     <ul class="hot-list" id="hotList">
       <li class="ai-loading">加载中…</li>
@@ -292,7 +291,6 @@ title: 首页
       var box = document.getElementById('liveStats');
       if (!box || !d.totals) return;
       var pv = d.totals.pageviews || 0;
-      if (pv <= 0) return;
       var fmt = function (n) { return n >= 10000 ? (n / 10000).toFixed(1) + '万' : n; };
       document.getElementById('livePv').textContent = fmt(pv);
       document.getElementById('liveUv').textContent = fmt(d.totals.visitors || 0);
