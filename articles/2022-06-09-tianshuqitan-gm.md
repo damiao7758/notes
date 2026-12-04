@@ -2,6 +2,8 @@
 title: 天书奇谈手游GM命令+全物品ID
 date: 2022-06-09
 tags: [游戏GM, 手游, 逆向]
+category: 游戏 GM
+description: "天书奇谈手游内置 GM 菜单的开启方法，附带完整 GM 命令表与全物品 ID 查询。"
 ---
 
 <picture><source srcset="../assets/2022-06-tianshuqitan-gm/8d4363d73481dd77c5a3c2c47b451ccd2d84aa78.webp" type="image/webp"><img src="../assets/2022-06-tianshuqitan-gm/8d4363d73481dd77c5a3c2c47b451ccd2d84aa78.jpg" alt="图1" loading="lazy" decoding="async"></picture>
