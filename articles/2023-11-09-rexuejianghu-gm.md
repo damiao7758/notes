@@ -2,6 +2,8 @@
 title: 热血江湖手游内置GM命令+物品ID
 date: 2023-11-09
 tags: [游戏GM, 手游, 逆向]
+category: 游戏 GM
+description: "热血江湖手游内置 GM 命令清单与物品 ID 对照表，直接查表就能用。"
 ---
 
 <picture><source srcset="../assets/2023-11-rexuejianghu-gm/38e2ec94438e4898653623419690b8b614395910.webp" type="image/webp"><img src="../assets/2023-11-rexuejianghu-gm/38e2ec94438e4898653623419690b8b614395910.png" alt="图1" loading="lazy" decoding="async"></picture>
