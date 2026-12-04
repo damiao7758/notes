@@ -867,6 +867,7 @@
           }
           hot.innerHTML = arr.map(function (p, i) {
             var name = (p.title || decodeURIComponent(p.path.split('/').pop() || ''))
+              .replace(/\s*[·|]\s*闲散文章\s*$/, '')
               .replace(/\s*[-—|].*$/, '');
             return '<li><a href="' + p.path + '">' +
               '<span class="hot-rank">' + (i + 1) + '</span>' +
