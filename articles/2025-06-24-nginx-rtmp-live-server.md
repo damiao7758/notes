@@ -2,6 +2,8 @@
 title: 用 Nginx + nginx-http-flv-module 搭一台自己的直播服务器
 date: 2025-06-24
 tags: [Nginx, RTMP, HLS, 直播, 运维]
+category: 运维
+description: "不用 SRS 也不用 Node-Media-Server，一份 Nginx 配置搞定推流、HLS 和网页托管。"
 ---
 
 想给自己的场景搭个直播，不求复杂，能推能拉就行。试了一圈方案，最后落在 **Nginx + RTMP 模块**这条路上——不用装 SRS、不用装 Node-Media-Server，一个 Nginx 全包了，还能顺带用同一份配置托管网页。
