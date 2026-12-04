@@ -2,6 +2,8 @@
 title: 某短剧 App（快手系）响应解密：密钥藏在 PNG 里
 date: 2025-12-02
 tags: [逆向, Android, 加密, 抓包]
+category: 逆向分析
+description: "接口返回一坨看着像 Base64 的二进制，一路摸到藏在 PNG 里的 AES 密钥。"
 ---
 
 抓一个短剧 App 的包，接口返回的 `data` 字段是一坨 Base64 样子的乱码 —— 看着像 Base64，但解出来全是二进制。这篇记录怎么从这坨乱码一步步摸到 AES 密钥，最后把它还原成可读 JSON。
