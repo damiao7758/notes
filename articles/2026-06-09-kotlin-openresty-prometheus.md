@@ -2,6 +2,8 @@
 title: Kotlin 项目接入 OpenResty + Prometheus + Grafana 全链路监控
 date: 2026-06-09
 tags: [Kotlin, Prometheus, Grafana, OpenResty, 监控]
+category: 运维
+description: "只监控应用会漏掉网关那一层，把 OpenResty、Prometheus、Grafana 串成一条全链路。"
 ---
 
 需求是这样的：Kotlin（Spring Boot）项目已经跑起来了，想看 QPS、看接口耗时、看状态码分布。但项目前面挂了一层 Nginx 做网关，如果只监控应用本身，网关那一层（比如静态资源、被 Nginx 直接挡掉的请求）就看不见。
